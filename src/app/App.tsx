@@ -1,20 +1,33 @@
 import { Typography } from '@mui/material'
+import { Navigate, Route, Routes } from 'react-router'
+import AdminPage from '../features/admin/AdminPage'
+import LoginPage from '../features/auth/LoginPage'
+import RequireRole from '../features/auth/RequireRole'
 import { useAuthListener } from '../features/auth/useAuthListener'
+import WorkspacePage from '../features/driver/WorkspacePage'
 import { useAppSelector } from './hooks'
 
 function App() {
   useAuthListener()
-  const { user, isChecking } = useAppSelector((state) => state.auth)
+  const isChecking = useAppSelector((state) => state.auth.isChecking)
 
+  // routes wait here, so a refresh does not send a logged in user to /login
   if (isChecking) {
     return <Typography>Checking login...</Typography>
   }
 
-  if (!user) {
-    return <Typography>Not logged in</Typography>
-  }
-
-  return <Typography>Logged in as {user.email}</Typography>
+  return (
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route element={<RequireRole role="admin" />}>
+        <Route path="/admin" element={<AdminPage />} />
+      </Route>
+      <Route element={<RequireRole role="user" />}>
+        <Route path="/workspace" element={<WorkspacePage />} />
+      </Route>
+      <Route path="*" element={<Navigate to="/login" replace />} />
+    </Routes>
+  )
 }
 
 export default App
