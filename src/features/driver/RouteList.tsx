@@ -13,9 +13,11 @@ import {
   sortableKeyboardCoordinates,
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable'
+import LocalShippingIcon from '@mui/icons-material/LocalShippingOutlined'
 import { Alert, Box, Paper, Stack, Typography } from '@mui/material'
 import { useState } from 'react'
 import { useAppDispatch, useAppSelector } from '../../app/hooks'
+import EmptyState from '../../components/EmptyState'
 import UndoSnackbar from '../../components/UndoSnackbar'
 import { selectDriverQueue } from '../shipments/selectors'
 import { routeReordered, statusChanged } from '../shipments/shipmentsSlice'
@@ -69,9 +71,11 @@ function RouteList() {
       <Typography variant="h6" component="h2">
         My Route
       </Typography>
-      <Typography variant="body2" sx={{ color: 'text.secondary', mb: 1 }}>
-        Drag a stop by its handle to change the order
-      </Typography>
+      {stops.length > 0 && (
+        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 1 }}>
+          Drag a stop by its handle, or use the arrows, to change the order
+        </Typography>
+      )}
 
       {isRouteDone && (
         <Alert severity="success" sx={{ mb: 1.5 }}>
@@ -80,8 +84,12 @@ function RouteList() {
       )}
 
       {stops.length === 0 && (
-        <Paper variant="outlined" sx={{ p: 3, textAlign: 'center' }}>
-          <Typography variant="body2">No stops assigned yet</Typography>
+        <Paper variant="outlined" sx={{ mt: 1 }}>
+          <EmptyState
+            icon={<LocalShippingIcon />}
+            title="No stops yet"
+            message="Parcels show up here as soon as the dispatch manager assigns them to you."
+          />
         </Paper>
       )}
 

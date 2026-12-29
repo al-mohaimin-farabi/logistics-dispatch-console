@@ -48,7 +48,14 @@ function UserMenu({ email, role }: { email: string; role: Role }) {
         </Avatar>
       </IconButton>
 
-      <Menu anchorEl={anchor} open={Boolean(anchor)} onClose={() => setAnchor(null)}>
+      {/* right edges lined up, so the menu opens inward and not past the page */}
+      <Menu
+        anchorEl={anchor}
+        open={Boolean(anchor)}
+        onClose={() => setAnchor(null)}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+        transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+      >
         <Box sx={{ px: 2, py: 1 }}>
           <Typography variant="subtitle2">{email}</Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>

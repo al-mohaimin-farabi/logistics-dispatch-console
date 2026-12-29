@@ -2,18 +2,19 @@ import TableChartIcon from '@mui/icons-material/TableChartOutlined'
 import ViewAgendaIcon from '@mui/icons-material/ViewAgendaOutlined'
 import ViewListIcon from '@mui/icons-material/ViewListOutlined'
 import {
+  Box,
   List,
   Paper,
   Stack,
   TablePagination,
   ToggleButton,
   ToggleButtonGroup,
-  Typography,
   useMediaQuery,
 } from '@mui/material'
 import type { Theme } from '@mui/material'
 import { useState } from 'react'
 import type { Shipment } from '../shipments/types'
+import NoResults from './NoResults'
 import ShipmentCard from './ShipmentCard'
 import ShipmentListItem from './ShipmentListItem'
 import ShipmentTable from './ShipmentTable'
@@ -79,31 +80,34 @@ function ShipmentView({ shipments }: { shipments: Shipment[] }) {
         </ToggleButton>
       </ToggleButtonGroup>
 
-      {view === 'table' && <ShipmentTable shipments={pageShipments} />}
+      {/* keeps the page tall, so it does not jump when a search leaves less to show */}
+      <Box sx={{ minHeight: '70dvh' }}>
+        {view === 'table' && <ShipmentTable shipments={pageShipments} />}
 
-      {view === 'list' && (
-        <Paper variant="outlined">
-          <List disablePadding>
+        {view === 'list' && shipments.length > 0 && (
+          <Paper variant="outlined">
+            <List disablePadding>
+              {pageShipments.map((shipment) => (
+                <ShipmentListItem key={shipment.id} shipment={shipment} />
+              ))}
+            </List>
+          </Paper>
+        )}
+
+        {view === 'cards' && (
+          <Stack spacing={1.5}>
             {pageShipments.map((shipment) => (
-              <ShipmentListItem key={shipment.id} shipment={shipment} />
+              <ShipmentCard key={shipment.id} shipment={shipment} />
             ))}
-          </List>
-        </Paper>
-      )}
+          </Stack>
+        )}
 
-      {view === 'cards' && (
-        <Stack spacing={1.5}>
-          {pageShipments.map((shipment) => (
-            <ShipmentCard key={shipment.id} shipment={shipment} />
-          ))}
-        </Stack>
-      )}
-
-      {view !== 'table' && shipments.length === 0 && (
-        <Typography variant="body2" sx={{ textAlign: 'center', py: 3 }}>
-          No shipments match these filters
-        </Typography>
-      )}
+        {view !== 'table' && shipments.length === 0 && (
+          <Paper variant="outlined">
+            <NoResults />
+          </Paper>
+        )}
+      </Box>
 
       {pagination}
     </>

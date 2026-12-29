@@ -1,6 +1,8 @@
 import { useDroppable } from '@dnd-kit/core'
+import SearchOffIcon from '@mui/icons-material/SearchOff'
 import { Box, Chip, Paper, Stack, Typography } from '@mui/material'
 import type { ReactNode } from 'react'
+import EmptyState from '../../components/EmptyState'
 import { hoverColor } from '../shipments/colors'
 
 type BoardColumnProps = {
@@ -8,12 +10,24 @@ type BoardColumnProps = {
   title: string
   shown: number
   total: number
+  // what an empty column says
+  emptyIcon: ReactNode
+  emptyTitle: string
   emptyText: string
   children: ReactNode
 }
 
 // one side of the board, lights up when a card is over it
-function BoardColumn({ id, title, shown, total, emptyText, children }: BoardColumnProps) {
+function BoardColumn({
+  id,
+  title,
+  shown,
+  total,
+  emptyIcon,
+  emptyTitle,
+  emptyText,
+  children,
+}: BoardColumnProps) {
   const { setNodeRef, isOver } = useDroppable({ id })
 
   return (
@@ -39,10 +53,15 @@ function BoardColumn({ id, title, shown, total, emptyText, children }: BoardColu
         }}
       >
         <Stack spacing={1}>{children}</Stack>
-        {shown === 0 && (
-          <Typography variant="body2" sx={{ textAlign: 'center', color: 'text.secondary', py: 4 }}>
-            {total === 0 ? emptyText : 'No match'}
-          </Typography>
+        {shown === 0 && total === 0 && (
+          <EmptyState icon={emptyIcon} title={emptyTitle} message={emptyText} />
+        )}
+        {shown === 0 && total > 0 && (
+          <EmptyState
+            icon={<SearchOffIcon />}
+            title="No match"
+            message="Try another board search or priority."
+          />
         )}
       </Box>
     </Paper>

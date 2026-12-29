@@ -27,7 +27,6 @@ import {
   TableHead,
   TableRow,
   Tooltip,
-  Typography,
 } from '@mui/material'
 import { useEffect, useRef, useState } from 'react'
 import { useAppDispatch, useAppSelector } from '../../app/hooks'
@@ -35,6 +34,7 @@ import { rowHintChanged } from '../settings/settingsSlice'
 import type { Shipment } from '../shipments/types'
 import ColumnHeader from './ColumnHeader'
 import type { ColumnId } from './columns'
+import NoResults from './NoResults'
 import ShipmentRow from './ShipmentRow'
 import { pinnedLeft, pinnedRight } from './tableStyles'
 import { useColumnSettings } from './useColumnSettings'
@@ -95,7 +95,8 @@ function ShipmentTable({ shipments }: { shipments: Shipment[] }) {
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
         <SortableContext items={order} strategy={horizontalListSortingStrategy}>
           {/* phones scroll the whole page instead of a small box inside it */}
-          <TableContainer component={Paper} variant="outlined" sx={{ maxHeight: { sm: '70vh' } }}>
+          {/* a fixed height, so the page does not jump when a search leaves fewer rows */}
+          <TableContainer component={Paper} variant="outlined" sx={{ height: { sm: '70vh' } }}>
             {/* fixed layout, so long text can not stretch a column */}
             <Table
               stickyHeader
@@ -173,21 +174,15 @@ function ShipmentTable({ shipments }: { shipments: Shipment[] }) {
                     onRowClick={handleRowClick}
                   />
                 ))}
-
-                {shipments.length === 0 && (
-                  <TableRow>
-                    <TableCell colSpan={order.length + 2}>
-                      <Typography
-                        variant="body2"
-                        sx={{ position: 'sticky', left: 16, width: 'fit-content', py: 3 }}
-                      >
-                        No shipments match these filters
-                      </Typography>
-                    </TableCell>
-                  </TableRow>
-                )}
               </TableBody>
             </Table>
+
+            {/* outside the wide table, so it is centred in what is on screen */}
+            {shipments.length === 0 && (
+              <Box sx={{ position: 'sticky', left: 0, height: { sm: 'calc(100% - 60px)' } }}>
+                <NoResults />
+              </Box>
+            )}
           </TableContainer>
         </SortableContext>
       </DndContext>

@@ -20,6 +20,8 @@ import {
   sortableKeyboardCoordinates,
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable'
+import LocalShippingIcon from '@mui/icons-material/LocalShippingOutlined'
+import TaskAltIcon from '@mui/icons-material/TaskAlt'
 import { Grid, Stack } from '@mui/material'
 import { useState } from 'react'
 import { useAppDispatch, useAppSelector } from '../../app/hooks'
@@ -168,7 +170,9 @@ function DispatchBoard() {
             title="Unassigned Shipments Pool"
             shown={shownPool.length}
             total={pool.length}
-            emptyText="Every shipment has a driver"
+            emptyIcon={<TaskAltIcon />}
+            emptyTitle="All assigned"
+            emptyText="Every shipment has a driver."
           >
             {shownPool.map((shipment) => (
               <PoolCard key={shipment.id} shipment={shipment} onMove={() => assign(shipment)} />
@@ -181,7 +185,9 @@ function DispatchBoard() {
             title={`Active Driver Queue (${demoAccounts.driver.email})`}
             shown={shownQueue.length}
             total={queue.length}
-            emptyText="Drag a shipment here to assign it"
+            emptyIcon={<LocalShippingIcon />}
+            emptyTitle="No stops assigned"
+            emptyText="Drag a shipment here, or press its arrow, to give it to the driver."
           >
             <SortableContext
               items={shownQueue.map((shipment) => shipment.id)}

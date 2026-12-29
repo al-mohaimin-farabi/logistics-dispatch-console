@@ -54,16 +54,19 @@ function ShipmentFilters() {
         options={cities}
         onChange={(value) => dispatch(filtersChanged({ city: value }))}
       />
-      {isFiltering && (
-        <Button
-          variant="contained"
-          disableElevation
-          startIcon={<FilterAltOffIcon />}
-          onClick={() => dispatch(filtersCleared())}
-        >
-          Clear filters
-        </Button>
-      )}
+      {/* bigger screens keep its place while hidden, so nothing moves when it appears */}
+      <Button
+        variant="contained"
+        disableElevation
+        startIcon={<FilterAltOffIcon />}
+        onClick={() => dispatch(filtersCleared())}
+        sx={{
+          display: { xs: isFiltering ? 'inline-flex' : 'none', sm: 'inline-flex' },
+          visibility: isFiltering ? 'visible' : 'hidden',
+        }}
+      >
+        Clear filters
+      </Button>
     </Stack>
   )
 }
