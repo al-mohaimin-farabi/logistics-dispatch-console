@@ -1,16 +1,14 @@
-import { Alert, Box, Button, Paper, Typography } from '@mui/material'
-import { useAppDispatch, useAppSelector } from '../../app/hooks'
-import { ShipmentsSkeleton } from '../../components/Skeletons'
-import { seedShipments } from '../shipments/seedShipments'
+import { Box, Paper, Typography } from '@mui/material'
+import { useAppSelector } from '../../app/hooks'
 import { selectFilteredShipments } from '../shipments/selectors'
+import ShipmentsGate from '../shipments/ShipmentsGate'
 import { selectAllShipments } from '../shipments/shipmentsSlice'
 import DispatchBoard from './DispatchBoard'
 import ShipmentFilters from './ShipmentFilters'
 import ShipmentView from './ShipmentView'
 
-// admin page, shows loading, error or the shipments
+// admin page, the dispatch board and the shipment table
 function AdminPage() {
-  const dispatch = useAppDispatch()
   const allShipments = useAppSelector(selectAllShipments)
   const shipments = useAppSelector(selectFilteredShipments)
   const loadStatus = useAppSelector((state) => state.shipments.loadStatus)
@@ -29,31 +27,20 @@ function AdminPage() {
         )}
       </Box>
 
-      {loadStatus === 'loading' && <ShipmentsSkeleton />}
-      {loadStatus === 'failed' && (
-        <Alert
-          severity="error"
-          action={<Button onClick={() => dispatch(seedShipments())}>Retry</Button>}
-        >
-          Could not load shipments
-        </Alert>
-      )}
-      {loadStatus === 'done' && (
-        <>
-          <Typography variant="h6" component="h2" sx={{ mb: 1 }}>
-            Dispatch board
-          </Typography>
-          <DispatchBoard />
+      <ShipmentsGate>
+        <Typography variant="h6" component="h2" sx={{ mb: 1 }}>
+          Dispatch board
+        </Typography>
+        <DispatchBoard />
 
-          <Typography variant="h6" component="h2" sx={{ mt: 3, mb: 1 }}>
-            Master shipment table
-          </Typography>
-          <Paper variant="outlined" sx={{ p: 1, mb: 1 }}>
-            <ShipmentFilters />
-          </Paper>
-          <ShipmentView shipments={shipments} />
-        </>
-      )}
+        <Typography variant="h6" component="h2" sx={{ mt: 3, mb: 1 }}>
+          Master shipment table
+        </Typography>
+        <Paper variant="outlined" sx={{ p: 1, mb: 1 }}>
+          <ShipmentFilters />
+        </Paper>
+        <ShipmentView shipments={shipments} />
+      </ShipmentsGate>
     </Box>
   )
 }

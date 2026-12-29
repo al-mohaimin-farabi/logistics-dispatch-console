@@ -11,7 +11,8 @@ A delivery route console with two roles. The admin (dispatch manager) gives ship
 - Shipments saved in the browser, so changes survive a refresh
 - Admin table with pinned columns, shortened text with tooltips and expandable parcel items
 - Search by tracking ID or recipient, and filters for status, priority and city
-- Priority and status can be changed directly in the table
+- Priority, status and driver can be changed directly in the table
+- Driver page with assigned stops, completed deliveries and cash left to collect
 - On phones, shipments can be seen as a list, cards or a table
 - Account menu with "Reset demo data" to start again with fresh shipments
 - Skeleton loading screens

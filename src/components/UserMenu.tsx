@@ -37,7 +37,11 @@ function UserMenu({ email, role }: { email: string; role: Role }) {
 
   return (
     <>
-      <IconButton aria-label="Account menu" onClick={(event) => setAnchor(event.currentTarget)}>
+      <IconButton
+        aria-label="Account menu"
+        onClick={(event) => setAnchor(event.currentTarget)}
+        sx={{ p: 0.5 }}
+      >
         <Avatar
           sx={{ width: 36, height: 36, fontSize: 14, bgcolor: '#fff', color: 'primary.main' }}
         >

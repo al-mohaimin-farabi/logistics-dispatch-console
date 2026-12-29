@@ -10,7 +10,8 @@ import UserMenu from './UserMenu'
 function AppTopBar({ email, role }: { email: string; role: Role }) {
   return (
     <AppBar position="static">
-      <Toolbar>
+      {/* same side space as the pages under it */}
+      <Toolbar sx={{ px: { xs: 1.5, sm: 3 } }}>
         <LocalShippingIcon sx={{ mr: 1, display: { xs: 'none', sm: 'block' } }} />
         <Typography variant="h6" noWrap sx={{ mr: 1.5 }}>
           Dispatch Console
@@ -28,7 +29,11 @@ function AppTopBar({ email, role }: { email: string; role: Role }) {
           aria-label="Logout"
           startIcon={<LogoutIcon />}
           onClick={() => signOut(auth)}
-          sx={{ minWidth: 0, mr: 1, '& .MuiButton-startIcon': { mr: { xs: 0, sm: 1 } } }}
+          sx={{
+            minWidth: 0,
+            mr: { xs: 0.5, sm: 1 },
+            '& .MuiButton-startIcon': { ml: { xs: 0, sm: -0.5 }, mr: { xs: 0, sm: 1 } },
+          }}
         >
           {/* phones only have room for the icon */}
           <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>

@@ -1,8 +1,7 @@
 import { Box, Stack } from '@mui/material'
 import LabeledValue from '../../components/LabeledValue'
-import { getDriverName } from '../shipments/driver'
 import type { Shipment } from '../shipments/types'
-import { PrioritySelect, StatusSelect } from './ShipmentSelects'
+import { DriverSelect, PrioritySelect, StatusSelect } from './ShipmentSelects'
 
 // address, contact and the two dropdowns, used by the phone card and list
 function ShipmentDetails({ shipment }: { shipment: Shipment }) {
@@ -14,7 +13,9 @@ function ShipmentDetails({ shipment }: { shipment: Shipment }) {
       <LabeledValue label="Contact">
         {shipment.company}, {shipment.phone}
       </LabeledValue>
-      <LabeledValue label="Driver">{getDriverName(shipment.assignedDriverId)}</LabeledValue>
+      <LabeledValue label="Driver">
+        <DriverSelect shipment={shipment} />
+      </LabeledValue>
       <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 1.5 }}>
         <LabeledValue label="Priority">
           <PrioritySelect shipment={shipment} />

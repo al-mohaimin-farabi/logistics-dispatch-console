@@ -123,11 +123,18 @@ function ShipmentTable({ shipments }: { shipments: Shipment[] }) {
                       ...pinnedLeft,
                       zIndex: 3,
                       px: { xs: 1, sm: 2 },
-                      width: { xs: 90, sm: trackingWidth },
+                      width: { xs: 92, sm: trackingWidth },
                     }}
                   >
                     {/* the pin shows that this column stays in place */}
-                    <PushPinIcon sx={{ fontSize: 14, mr: 0.5, verticalAlign: 'text-bottom' }} />
+                    <PushPinIcon
+                      sx={{
+                        fontSize: 14,
+                        mr: 0.5,
+                        verticalAlign: 'text-bottom',
+                        display: { xs: 'none', sm: 'inline-block' },
+                      }}
+                    />
                     Tracking ID
                   </TableCell>
                   {order.map((id) => (
@@ -139,14 +146,11 @@ function ShipmentTable({ shipments }: { shipments: Shipment[] }) {
                       ...pinnedRight,
                       zIndex: 3,
                       px: 0.5,
-                      width: { xs: 60, sm: actionsWidth },
+                      width: { xs: 48, sm: actionsWidth },
                     }}
                   >
-                    {/* on a phone the reset icon takes the place of the word */}
-                    <Box
-                      component="span"
-                      sx={{ display: { xs: isChanged ? 'none' : 'inline', sm: 'inline' } }}
-                    >
+                    {/* the word does not fit on a phone, the column needs the room */}
+                    <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>
                       Actions
                     </Box>
                     {isChanged && (

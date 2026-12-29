@@ -1,6 +1,6 @@
 import { useSortable } from '@dnd-kit/sortable'
 import DragIndicatorIcon from '@mui/icons-material/DragIndicator'
-import { Box, TableCell } from '@mui/material'
+import { Box, TableCell, useMediaQuery, type Theme } from '@mui/material'
 import type { PointerEvent as ReactPointerEvent } from 'react'
 import { columns, type ColumnId } from './columns'
 
@@ -15,6 +15,8 @@ type ColumnHeaderProps = {
 // heading that can be dragged to a new place, its right edge changes the width
 function ColumnHeader({ id, width, onResize }: ColumnHeaderProps) {
   const column = columns[id]
+  // on a phone a swipe should scroll the table, not move columns
+  const isPhone = useMediaQuery((theme: Theme) => theme.breakpoints.down('sm'), { noSsr: true })
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id,
   })
@@ -48,21 +50,25 @@ function ColumnHeader({ id, width, onResize }: ColumnHeaderProps) {
       align={column.align}
       sx={{ width }}
     >
-      <Box
-        component="span"
-        {...attributes}
-        {...listeners}
-        sx={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: 0.5,
-          cursor: isDragging ? 'grabbing' : 'grab',
-          touchAction: 'none',
-        }}
-      >
-        <DragIndicatorIcon sx={{ fontSize: 16, color: 'grey.500' }} />
-        {column.label}
-      </Box>
+      {isPhone ? (
+        column.label
+      ) : (
+        <Box
+          component="span"
+          {...attributes}
+          {...listeners}
+          sx={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 0.5,
+            cursor: isDragging ? 'grabbing' : 'grab',
+            touchAction: 'none',
+          }}
+        >
+          <DragIndicatorIcon sx={{ fontSize: 16, color: 'grey.500' }} />
+          {column.label}
+        </Box>
+      )}
       <Box
         component="span"
         role="separator"

@@ -42,6 +42,19 @@ export const selectDriverQueue = createSelector([selectAllShipments], (shipments
     .sort((first, second) => first.routeOrder - second.routeOrder),
 )
 
+// the three numbers on top of the driver page
+export const selectDriverSummary = createSelector([selectDriverQueue], (stops) => {
+  const delivered = stops.filter((stop) => stop.status === 'Delivered')
+  // cash is left only on stops that are still to be done
+  const waiting = stops.filter((stop) => stop.status === 'Out for Delivery')
+
+  return {
+    assigned: stops.length,
+    completed: delivered.length,
+    cashToCollect: waiting.reduce((total, stop) => total + stop.codAmount, 0),
+  }
+})
+
 // every city once, a to z, for the city filter
 export const selectCities = createSelector([selectAllShipments], (shipments) => {
   const cities = shipments.map((shipment) => shipment.city)

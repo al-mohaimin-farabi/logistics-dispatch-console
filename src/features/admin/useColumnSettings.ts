@@ -18,6 +18,11 @@ function getDefaultSettings(): ColumnSettings {
   return { order, widths }
 }
 
+// true when nothing was moved or resized
+function isSameAsDefault(settings: ColumnSettings) {
+  return JSON.stringify(settings) === JSON.stringify(getDefaultSettings())
+}
+
 // reads saved settings, default ones if nothing usable is saved
 function loadSettings(): ColumnSettings {
   const defaults = getDefaultSettings()
@@ -36,7 +41,12 @@ export function useColumnSettings() {
 
   // localStorage is outside React, so it is updated in an effect
   useEffect(() => {
-    localStorage.setItem(storageKey, JSON.stringify(settings))
+    // only real changes are saved, so new default widths can reach everyone else
+    if (isSameAsDefault(settings)) {
+      localStorage.removeItem(storageKey)
+    } else {
+      localStorage.setItem(storageKey, JSON.stringify(settings))
+    }
   }, [settings])
 
   // puts the dragged column where the other column is
@@ -58,7 +68,7 @@ export function useColumnSettings() {
     setSettings(getDefaultSettings())
   }
 
-  const isChanged = JSON.stringify(settings) !== JSON.stringify(getDefaultSettings())
+  const isChanged = !isSameAsDefault(settings)
 
   return { ...settings, isChanged, moveColumn, resizeColumn, resetColumns }
 }
