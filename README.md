@@ -8,6 +8,7 @@ A delivery route console with two roles. The admin (dispatch manager) gives ship
 - Admin and driver roles, with protected pages
 - Shipments loaded from DummyJSON into Redux
 - Shipments saved in the browser, so changes survive a refresh
+- Admin table with pinned columns, shortened text with tooltips and expandable parcel items
 
 ## Built with
 

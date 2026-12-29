@@ -2,8 +2,9 @@ import { Alert, Box, Button, CircularProgress, Typography } from '@mui/material'
 import { useAppDispatch, useAppSelector } from '../../app/hooks'
 import { seedShipments } from '../shipments/seedShipments'
 import { selectAllShipments } from '../shipments/shipmentsSlice'
+import ShipmentTable from './ShipmentTable'
 
-// admin page, shows loading, error or shipment count
+// admin page, shows loading, error or the shipment table
 function AdminPage() {
   const dispatch = useAppDispatch()
   const shipments = useAppSelector(selectAllShipments)
@@ -22,7 +23,14 @@ function AdminPage() {
           Could not load shipments
         </Alert>
       )}
-      {loadStatus === 'done' && <Typography>{shipments.length} shipments loaded</Typography>}
+      {loadStatus === 'done' && (
+        <>
+          <Typography variant="h6" component="h2" sx={{ mt: 2, mb: 1 }}>
+            All shipments ({shipments.length})
+          </Typography>
+          <ShipmentTable shipments={shipments} />
+        </>
+      )}
     </Box>
   )
 }
