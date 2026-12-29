@@ -14,7 +14,7 @@ type AuthState = {
 
 const initialState: AuthState = {
   user: null,
-  // Firebase restores a saved session after the app loads, so "no user" is not yet an answer.
+  // true at start, until firebase checks the saved login
   isChecking: true,
 }
 

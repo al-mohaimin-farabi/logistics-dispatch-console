@@ -5,6 +5,7 @@ const rolesByEmail: Record<string, Role> = {
   'driver@dispatch.demo': 'user',
 }
 
+// returns role of the email, null if not found
 export function getRole(email: string): Role | null {
   return rolesByEmail[email] ?? null
 }
