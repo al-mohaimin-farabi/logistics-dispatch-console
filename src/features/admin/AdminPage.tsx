@@ -15,7 +15,10 @@ function AdminPage() {
 
       {loadStatus === 'loading' && <CircularProgress aria-label="Loading shipments" />}
       {loadStatus === 'failed' && (
-        <Alert severity="error" action={<Button onClick={() => dispatch(seedShipments())}>Retry</Button>}>
+        <Alert
+          severity="error"
+          action={<Button onClick={() => dispatch(seedShipments())}>Retry</Button>}
+        >
           Could not load shipments
         </Alert>
       )}

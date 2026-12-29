@@ -1,6 +1,4 @@
 import LocalShippingIcon from '@mui/icons-material/LocalShipping'
-import Visibility from '@mui/icons-material/Visibility'
-import VisibilityOff from '@mui/icons-material/VisibilityOff'
 import {
   Alert,
   Box,
@@ -8,34 +6,26 @@ import {
   Card,
   CardContent,
   Divider,
-  IconButton,
-  InputAdornment,
   Stack,
   TextField,
   Typography,
 } from '@mui/material'
-import { FirebaseError } from 'firebase/app'
 import { signInWithEmailAndPassword } from 'firebase/auth'
 import { useState, type SubmitEvent } from 'react'
 import { Navigate } from 'react-router'
 import { useAppSelector } from '../../app/hooks'
 import { auth } from '../../lib/firebase'
 import { demoAccounts } from './demoAccounts'
+import { getFieldErrors, getLoginErrorMessage } from './loginHelpers'
+import PasswordField from './PasswordField'
 import { homePaths } from './roles'
 
 const noErrors = { email: '', password: '' }
 
-function getLoginErrorMessage(error: unknown) {
-  if (error instanceof FirebaseError && error.code === 'auth/invalid-credential') {
-    return 'Wrong email or password'
-  }
-  return 'Could not log in, please try again'
-}
-
+// login form for admin and driver
 function LoginPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [showPassword, setShowPassword] = useState(false)
   const [fieldErrors, setFieldErrors] = useState(noErrors)
   const [loginError, setLoginError] = useState('')
   const [isLoading, setIsLoading] = useState(false)
@@ -45,6 +35,7 @@ function LoginPage() {
     return <Navigate to={homePaths[user.role]} replace />
   }
 
+  // puts a demo email and password into the form
   function fillDemoAccount(account: { email: string; password: string }) {
     setEmail(account.email)
     setPassword(account.password)
@@ -52,16 +43,12 @@ function LoginPage() {
     setLoginError('')
   }
 
+  // checks the form, then logs in with firebase
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     setLoginError('')
 
-    // text@text.text without spaces
-    const isValidEmail = /^\S+@\S+\.\S+$/.test(email)
-    const errors = {
-      email: isValidEmail ? '' : 'Enter a valid email',
-      password: password ? '' : 'Enter your password',
-    }
+    const errors = getFieldErrors(email, password)
     setFieldErrors(errors)
     if (errors.email || errors.password) {
       return
@@ -113,31 +100,11 @@ function LoginPage() {
               helperText={fieldErrors.email}
               disabled={isLoading}
             />
-            <TextField
-              label="Password"
-              type={showPassword ? 'text' : 'password'}
-              autoComplete="current-password"
+            <PasswordField
               value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              error={Boolean(fieldErrors.password)}
-              helperText={fieldErrors.password}
+              onChange={setPassword}
+              error={fieldErrors.password}
               disabled={isLoading}
-              slotProps={{
-                input: {
-                  endAdornment: (
-                    <InputAdornment position="end">
-                      <IconButton
-                        edge="end"
-                        aria-label={showPassword ? 'Hide password' : 'Show password'}
-                        onClick={() => setShowPassword(!showPassword)}
-                        disabled={isLoading}
-                      >
-                        {showPassword ? <VisibilityOff /> : <Visibility />}
-                      </IconButton>
-                    </InputAdornment>
-                  ),
-                },
-              }}
             />
 
             <Button type="submit" variant="contained" size="large" loading={isLoading}>
@@ -147,10 +114,22 @@ function LoginPage() {
             <Divider sx={{ color: 'text.secondary', typography: 'body2' }}>Demo accounts</Divider>
 
             <Stack direction="row" spacing={1}>
-              <Button fullWidth variant="outlined" size="large" disabled={isLoading} onClick={() => fillDemoAccount(demoAccounts.admin)}>
+              <Button
+                fullWidth
+                variant="outlined"
+                size="large"
+                disabled={isLoading}
+                onClick={() => fillDemoAccount(demoAccounts.admin)}
+              >
                 Fill admin
               </Button>
-              <Button fullWidth variant="outlined" size="large" disabled={isLoading} onClick={() => fillDemoAccount(demoAccounts.driver)}>
+              <Button
+                fullWidth
+                variant="outlined"
+                size="large"
+                disabled={isLoading}
+                onClick={() => fillDemoAccount(demoAccounts.driver)}
+              >
                 Fill driver
               </Button>
             </Stack>

@@ -1,5 +1,6 @@
 import { Box, Typography } from '@mui/material'
 
+// driver page, only a heading for now
 function WorkspacePage() {
   return (
     <Box sx={{ p: 2 }}>

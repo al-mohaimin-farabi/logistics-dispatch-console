@@ -11,8 +11,10 @@ import { store } from './app/store.ts'
 import { theme } from './app/theme.ts'
 import { seedShipments } from './features/shipments/seedShipments.ts'
 
-// load the shipments once when the app starts
-store.dispatch(seedShipments())
+// fetch only when there are no saved shipments
+if (store.getState().shipments.ids.length === 0) {
+  store.dispatch(seedShipments())
+}
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

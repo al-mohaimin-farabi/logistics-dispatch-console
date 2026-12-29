@@ -1,5 +1,4 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
-import type { RootState } from '../../app/store'
 import type { Shipment, ShipmentPriority } from './types'
 
 type ApiUser = {
@@ -17,8 +16,11 @@ type ApiCart = {
 }
 
 const priorities: ShipmentPriority[] = ['Standard', 'Express', 'Fragile']
+const firstTrackingNumber = 1001
+// parcels the driver already has when the app starts
+const startingStops = 3
 
-// gets json data from url, error if request fail
+// gets json data from url, throws an error if the request fails
 async function getJson(url: string) {
   const response = await fetch(url)
   if (!response.ok) {
@@ -30,12 +32,12 @@ async function getJson(url: string) {
 // makes one shipment from a user and a cart
 function buildShipment(user: ApiUser, cart: ApiCart, index: number): Shipment {
   const driverId = import.meta.env.VITE_DRIVER_UID
-  // first few parcels start with the driver, so the driver page is not empty
-  const isAssigned = Boolean(driverId) && index < 3
+  // the first ones go to the driver, so the driver page is not empty
+  const isAssigned = Boolean(driverId) && index < startingStops
 
   return {
     id: cart.id,
-    trackingId: `TRK-${1001 + index}`,
+    trackingId: `TRK-${firstTrackingNumber + index}`,
     recipientName: `${user.firstName} ${user.lastName}`,
     phone: user.phone,
     company: user.company.name,
@@ -60,22 +62,15 @@ function buildShipment(user: ApiUser, cart: ApiCart, index: number): Shipment {
 }
 
 // fetch users and carts, then join them as shipments
-export const seedShipments = createAsyncThunk(
-  'shipments/seed',
-  async () => {
-    const [{ users }, { carts }]: [{ users: ApiUser[] }, { carts: ApiCart[] }] = await Promise.all([
-      getJson('https://dummyjson.com/users?limit=25'),
-      getJson('https://dummyjson.com/carts?limit=20'),
-    ])
+export const seedShipments = createAsyncThunk('shipments/seed', async () => {
+  const [usersData, cartsData] = await Promise.all([
+    getJson('https://dummyjson.com/users?limit=25'),
+    getJson('https://dummyjson.com/carts?limit=20'),
+  ])
 
-    // one cart for each user, matched by position
-    return carts.map((cart, index) => buildShipment(users[index], cart, index))
-  },
-  {
-    // fetch only when there are no shipments yet
-    condition: (_, { getState }) => {
-      const { shipments } = getState() as RootState
-      return shipments.ids.length === 0 && shipments.loadStatus !== 'loading'
-    },
-  },
-)
+  const users: ApiUser[] = usersData.users
+  const carts: ApiCart[] = cartsData.carts
+
+  // one cart for each user, matched by position
+  return carts.map((cart, index) => buildShipment(users[index], cart, index))
+})

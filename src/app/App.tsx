@@ -7,6 +7,7 @@ import { useAuthListener } from '../features/auth/useAuthListener'
 import WorkspacePage from '../features/driver/WorkspacePage'
 import { useAppSelector } from './hooks'
 
+// shows the page for the current address
 function App() {
   useAuthListener()
   const isChecking = useAppSelector((state) => state.auth.isChecking)
@@ -14,7 +15,14 @@ function App() {
   // routes wait here, so a refresh does not send a logged in user to /login
   if (isChecking) {
     return (
-      <Box sx={{ minHeight: '100dvh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <Box
+        sx={{
+          minHeight: '100dvh',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
         <CircularProgress aria-label="Checking login" />
       </Box>
     )

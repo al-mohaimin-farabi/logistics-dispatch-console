@@ -3,6 +3,7 @@ import { useAppSelector } from '../../app/hooks'
 import AppTopBar from '../../components/AppTopBar'
 import { homePaths, type Role } from './roles'
 
+// lets only the given role open the page
 function RequireRole({ role }: { role: Role }) {
   const user = useAppSelector((state) => state.auth.user)
 

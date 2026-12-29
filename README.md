@@ -7,6 +7,7 @@ A delivery route console with two roles. The admin (dispatch manager) gives ship
 - Email and password login with Firebase
 - Admin and driver roles, with protected pages
 - Shipments loaded from DummyJSON into Redux
+- Shipments saved in the browser, so changes survive a refresh
 
 ## Built with
 

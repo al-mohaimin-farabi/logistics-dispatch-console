@@ -2,6 +2,7 @@ import { AppBar, Button, Toolbar, Typography } from '@mui/material'
 import { signOut } from 'firebase/auth'
 import { auth } from '../lib/firebase'
 
+// top bar with the user email and logout
 function AppTopBar({ email }: { email: string }) {
   return (
     <AppBar position="static">
