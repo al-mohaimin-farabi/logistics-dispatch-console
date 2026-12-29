@@ -1,6 +1,6 @@
 import LocalShippingIcon from '@mui/icons-material/LocalShipping'
 import LogoutIcon from '@mui/icons-material/Logout'
-import { AppBar, Box, Chip, IconButton, Toolbar, Tooltip, Typography } from '@mui/material'
+import { AppBar, Box, Button, Chip, Toolbar, Typography } from '@mui/material'
 import { signOut } from 'firebase/auth'
 import type { Role } from '../features/auth/roles'
 import { auth } from '../lib/firebase'
@@ -23,11 +23,18 @@ function AppTopBar({ email, role }: { email: string; role: Role }) {
         />
         <Box sx={{ flexGrow: 1 }} />
         {/* logout stays in plain sight, the task asks for a clear logout */}
-        <Tooltip title="Logout">
-          <IconButton color="inherit" aria-label="Logout" onClick={() => signOut(auth)}>
-            <LogoutIcon />
-          </IconButton>
-        </Tooltip>
+        <Button
+          color="inherit"
+          aria-label="Logout"
+          startIcon={<LogoutIcon />}
+          onClick={() => signOut(auth)}
+          sx={{ minWidth: 0, mr: 1, '& .MuiButton-startIcon': { mr: { xs: 0, sm: 1 } } }}
+        >
+          {/* phones only have room for the icon */}
+          <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>
+            Logout
+          </Box>
+        </Button>
         <UserMenu email={email} role={role} />
       </Toolbar>
     </AppBar>

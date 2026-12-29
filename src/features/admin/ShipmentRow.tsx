@@ -1,8 +1,8 @@
 import KeyboardArrowDown from '@mui/icons-material/KeyboardArrowDown'
 import KeyboardArrowUp from '@mui/icons-material/KeyboardArrowUp'
 import VisibilityIcon from '@mui/icons-material/Visibility'
-import { Box, Collapse, IconButton, TableCell, TableRow, Typography } from '@mui/material'
-import { useState } from 'react'
+import { Box, Collapse, IconButton, TableCell, TableRow, Tooltip, Typography } from '@mui/material'
+import { useState, type MouseEvent } from 'react'
 import ItemsTable from '../shipments/ItemsTable'
 import type { Shipment } from '../shipments/types'
 import { columns, type ColumnId } from './columns'
@@ -20,14 +20,21 @@ function getRowColor(isFailed: boolean, isStriped: boolean) {
   return 'background.paper'
 }
 
+// true for clicks on the row itself, not on a button, dropdown or its open menu
+function isPlainRowClick(event: MouseEvent<HTMLTableRowElement>) {
+  const target = event.target as Element
+  return event.currentTarget.contains(target) && !target.closest('button, .MuiInputBase-root')
+}
+
 type ShipmentRowProps = {
   shipment: Shipment
   order: ColumnId[]
   isStriped: boolean
+  onRowClick: (clickCount: number) => void
 }
 
 // one shipment row, and its items when opened
-function ShipmentRow({ shipment, order, isStriped }: ShipmentRowProps) {
+function ShipmentRow({ shipment, order, isStriped, onRowClick }: ShipmentRowProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   // set on the cells, so pinned cells get the same colour as the row
@@ -35,7 +42,25 @@ function ShipmentRow({ shipment, order, isStriped }: ShipmentRowProps) {
 
   return (
     <>
-      <TableRow sx={{ ...cellColor, '&:hover > td': { bgcolor: '#e8f1fb' } }}>
+      <TableRow
+        sx={{ ...cellColor, '&:hover > td': { bgcolor: '#e8f1fb' } }}
+        onClick={(event) => {
+          if (isPlainRowClick(event)) {
+            onRowClick(event.detail)
+          }
+        }}
+        onDoubleClick={(event) => {
+          if (isPlainRowClick(event)) {
+            setIsDialogOpen(true)
+          }
+        }}
+        // stops the second click from selecting a word
+        onMouseDown={(event) => {
+          if (event.detail > 1 && isPlainRowClick(event)) {
+            event.preventDefault()
+          }
+        }}
+      >
         <TableCell sx={{ ...pinnedLeft, px: { xs: 1, sm: 2 }, fontWeight: 600 }}>
           {shipment.trackingId}
         </TableCell>
@@ -46,19 +71,21 @@ function ShipmentRow({ shipment, order, isStriped }: ShipmentRowProps) {
         ))}
         <TableCell align="center" sx={{ ...pinnedRight, px: 0.5, whiteSpace: 'nowrap' }}>
           {/* phones have less room, their list and card views show the same details */}
-          <IconButton
-            size="small"
-            aria-label={`View details of ${shipment.trackingId}`}
-            onClick={() => setIsDialogOpen(true)}
-            sx={{
-              display: { xs: 'none', sm: 'inline-flex' },
-              mr: 0.5,
-              bgcolor: 'grey.300',
-              '&:hover': { bgcolor: 'grey.400' },
-            }}
-          >
-            <VisibilityIcon fontSize="small" />
-          </IconButton>
+          <Tooltip title="View cart">
+            <IconButton
+              size="small"
+              aria-label={`View details of ${shipment.trackingId}`}
+              onClick={() => setIsDialogOpen(true)}
+              sx={{
+                display: { xs: 'none', sm: 'inline-flex' },
+                mr: 0.5,
+                bgcolor: 'grey.300',
+                '&:hover': { bgcolor: 'grey.400' },
+              }}
+            >
+              <VisibilityIcon fontSize="small" />
+            </IconButton>
+          </Tooltip>
           <IconButton
             size="small"
             aria-label={`${isOpen ? 'Hide' : 'Show'} items of ${shipment.trackingId}`}

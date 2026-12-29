@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react'
 import TruncatedText from '../../components/TruncatedText'
+import { getDriverName } from '../shipments/driver'
 import { formatItems, formatMoney } from '../shipments/format'
 import type { Shipment } from '../shipments/types'
 import { PrioritySelect, StatusSelect } from './ShipmentSelects'
 
-export type ColumnId = 'recipient' | 'street' | 'city' | 'items' | 'cod' | 'priority' | 'status'
+export type ColumnId =
+  'recipient' | 'street' | 'city' | 'items' | 'cod' | 'priority' | 'status' | 'driver'
 
 type Column = {
   label: string
@@ -32,7 +34,7 @@ export const columns: Record<ColumnId, Column> = {
   },
   items: {
     label: 'Items',
-    width: 180,
+    width: 165,
     render: (shipment) => <TruncatedText text={formatItems(shipment.items)} />,
   },
   cod: {
@@ -50,5 +52,10 @@ export const columns: Record<ColumnId, Column> = {
     label: 'Status',
     width: 175,
     render: (shipment) => <StatusSelect shipment={shipment} />,
+  },
+  driver: {
+    label: 'Driver',
+    width: 190,
+    render: (shipment) => <TruncatedText text={getDriverName(shipment.assignedDriverId)} />,
   },
 }

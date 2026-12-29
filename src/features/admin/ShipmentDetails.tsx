@@ -1,5 +1,6 @@
 import { Box, Stack } from '@mui/material'
 import LabeledValue from '../../components/LabeledValue'
+import { getDriverName } from '../shipments/driver'
 import type { Shipment } from '../shipments/types'
 import { PrioritySelect, StatusSelect } from './ShipmentSelects'
 
@@ -13,6 +14,7 @@ function ShipmentDetails({ shipment }: { shipment: Shipment }) {
       <LabeledValue label="Contact">
         {shipment.company}, {shipment.phone}
       </LabeledValue>
+      <LabeledValue label="Driver">{getDriverName(shipment.assignedDriverId)}</LabeledValue>
       <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 1.5 }}>
         <LabeledValue label="Priority">
           <PrioritySelect shipment={shipment} />

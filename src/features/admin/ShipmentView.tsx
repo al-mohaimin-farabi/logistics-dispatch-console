@@ -2,6 +2,7 @@ import {
   List,
   Paper,
   Stack,
+  TablePagination,
   ToggleButton,
   ToggleButtonGroup,
   Typography,
@@ -16,13 +17,40 @@ import ShipmentTable from './ShipmentTable'
 
 type View = 'list' | 'cards' | 'table'
 
+const pageSize = 20
+
 // table on bigger screens, list, cards or table on phones
 function ShipmentView({ shipments }: { shipments: Shipment[] }) {
   const isPhone = useMediaQuery((theme: Theme) => theme.breakpoints.down('sm'), { noSsr: true })
   const [view, setView] = useState<View>('cards')
+  const [page, setPage] = useState(0)
+
+  // filters can leave fewer pages than before, so the page number is capped
+  const lastPage = Math.max(0, Math.ceil(shipments.length / pageSize) - 1)
+  const currentPage = Math.min(page, lastPage)
+  const start = currentPage * pageSize
+  const pageShipments = shipments.slice(start, start + pageSize)
+
+  // page buttons only when everything does not fit on one page
+  const pagination = shipments.length > pageSize && (
+    <TablePagination
+      component="div"
+      count={shipments.length}
+      page={currentPage}
+      rowsPerPage={pageSize}
+      rowsPerPageOptions={[]}
+      // the first value is the click event, which is not needed
+      onPageChange={(_event, newPage) => setPage(newPage)}
+    />
+  )
 
   if (!isPhone) {
-    return <ShipmentTable shipments={shipments} />
+    return (
+      <>
+        <ShipmentTable shipments={pageShipments} />
+        {pagination}
+      </>
+    )
   }
 
   return (
@@ -44,12 +72,12 @@ function ShipmentView({ shipments }: { shipments: Shipment[] }) {
         </ToggleButton>
       </ToggleButtonGroup>
 
-      {view === 'table' && <ShipmentTable shipments={shipments} />}
+      {view === 'table' && <ShipmentTable shipments={pageShipments} />}
 
       {view === 'list' && (
         <Paper variant="outlined">
           <List disablePadding>
-            {shipments.map((shipment) => (
+            {pageShipments.map((shipment) => (
               <ShipmentListItem key={shipment.id} shipment={shipment} />
             ))}
           </List>
@@ -58,7 +86,7 @@ function ShipmentView({ shipments }: { shipments: Shipment[] }) {
 
       {view === 'cards' && (
         <Stack spacing={1.5}>
-          {shipments.map((shipment) => (
+          {pageShipments.map((shipment) => (
             <ShipmentCard key={shipment.id} shipment={shipment} />
           ))}
         </Stack>
@@ -69,6 +97,8 @@ function ShipmentView({ shipments }: { shipments: Shipment[] }) {
           No shipments match these filters
         </Typography>
       )}
+
+      {pagination}
     </>
   )
 }

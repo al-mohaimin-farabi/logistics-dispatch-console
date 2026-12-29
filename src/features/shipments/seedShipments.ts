@@ -3,6 +3,7 @@ import { driverId } from './driver'
 import { priorities, type Shipment } from './types'
 
 type ApiUser = {
+  id: number
   firstName: string
   lastName: string
   phone: string
@@ -37,6 +38,7 @@ function buildShipment(user: ApiUser, cart: ApiCart, index: number): Shipment {
   return {
     id: cart.id,
     trackingId: `TRK-${firstTrackingNumber + index}`,
+    recipientId: user.id,
     recipientName: `${user.firstName} ${user.lastName}`,
     phone: user.phone,
     company: user.company.name,

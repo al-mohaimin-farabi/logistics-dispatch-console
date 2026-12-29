@@ -6,7 +6,7 @@ export const theme = createTheme({
   typography: {
     h5: { fontWeight: 700 },
     h6: { fontWeight: 600 },
-    button: { textTransform: 'none', fontWeight: 600 },
+    button: { fontWeight: 600 },
   },
   components: {
     MuiCssBaseline: {

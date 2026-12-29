@@ -17,6 +17,7 @@ export type ParcelItem = {
 export type Shipment = {
   id: number
   trackingId: string
+  recipientId: number
   recipientName: string
   phone: string
   company: string

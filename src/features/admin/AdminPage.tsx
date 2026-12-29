@@ -4,6 +4,7 @@ import { ShipmentsSkeleton } from '../../components/Skeletons'
 import { seedShipments } from '../shipments/seedShipments'
 import { selectFilteredShipments } from '../shipments/selectors'
 import { selectAllShipments } from '../shipments/shipmentsSlice'
+import DispatchBoard from './DispatchBoard'
 import ShipmentFilters from './ShipmentFilters'
 import ShipmentView from './ShipmentView'
 
@@ -39,6 +40,14 @@ function AdminPage() {
       )}
       {loadStatus === 'done' && (
         <>
+          <Typography variant="h6" component="h2" sx={{ mb: 1 }}>
+            Dispatch board
+          </Typography>
+          <DispatchBoard />
+
+          <Typography variant="h6" component="h2" sx={{ mt: 3, mb: 1 }}>
+            Master shipment table
+          </Typography>
           <Paper variant="outlined" sx={{ p: 1, mb: 1 }}>
             <ShipmentFilters />
           </Paper>

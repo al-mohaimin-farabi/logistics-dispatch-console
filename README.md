@@ -7,6 +7,7 @@ A delivery route console with two roles. The admin (dispatch manager) gives ship
 - Email and password login with Firebase
 - Admin and driver roles, with protected pages
 - Shipments loaded from DummyJSON into Redux
+- Dispatch board: drag shipments from the unassigned pool to the driver queue, with search and a priority filter
 - Shipments saved in the browser, so changes survive a refresh
 - Admin table with pinned columns, shortened text with tooltips and expandable parcel items
 - Search by tracking ID or recipient, and filters for status, priority and city
@@ -15,7 +16,8 @@ A delivery route console with two roles. The admin (dispatch manager) gives ship
 - Account menu with "Reset demo data" to start again with fresh shipments
 - Skeleton loading screens
 - Table columns can be dragged into a new order and resized
-- A details popup for each shipment
+- A details popup for each shipment, opened with the eye button or by double-clicking a row
+- Pages of 20, shown only when there are more than 20 shipments
 
 ## Built with
 
@@ -57,6 +59,8 @@ You need Node.js 24.12 or newer.
    | `VITE_FIREBASE_PROJECT_ID` | web app config, `projectId` |
    | `VITE_FIREBASE_APP_ID` | web app config, `appId` |
    | `VITE_DRIVER_UID` | Authentication, Users, the driver's User UID |
+
+   `VITE_DRIVER_UID` is needed on your hosting service too, or shipments can not be assigned.
 
 4. Start the app
 

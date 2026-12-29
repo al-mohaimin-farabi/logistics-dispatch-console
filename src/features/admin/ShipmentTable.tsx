@@ -12,11 +12,14 @@ import {
   SortableContext,
   sortableKeyboardCoordinates,
 } from '@dnd-kit/sortable'
+import PushPinIcon from '@mui/icons-material/PushPin'
 import RestartAltIcon from '@mui/icons-material/RestartAlt'
 import {
   Box,
+  Button,
   IconButton,
   Paper,
+  Snackbar,
   Table,
   TableBody,
   TableCell,
@@ -26,6 +29,9 @@ import {
   Tooltip,
   Typography,
 } from '@mui/material'
+import { useEffect, useRef, useState } from 'react'
+import { useAppDispatch, useAppSelector } from '../../app/hooks'
+import { rowHintChanged } from '../settings/settingsSlice'
 import type { Shipment } from '../shipments/types'
 import ColumnHeader from './ColumnHeader'
 import type { ColumnId } from './columns'
@@ -33,12 +39,20 @@ import ShipmentRow from './ShipmentRow'
 import { pinnedLeft, pinnedRight } from './tableStyles'
 import { useColumnSettings } from './useColumnSettings'
 
-const trackingWidth = 105
+const doubleClickTime = 500
+const trackingWidth = 125
 const actionsWidth = 100
 
 // all shipments, scrolls sideways on small screens
 function ShipmentTable({ shipments }: { shipments: Shipment[] }) {
   const { order, widths, isChanged, moveColumn, resizeColumn, resetColumns } = useColumnSettings()
+  const [isHintOpen, setIsHintOpen] = useState(false)
+  const hintTimer = useRef<number>(undefined)
+  const showRowHint = useAppSelector((state) => state.settings.showRowHint)
+  const dispatch = useAppDispatch()
+
+  // the waiting tip is dropped if the table is closed
+  useEffect(() => () => window.clearTimeout(hintTimer.current), [])
   // a drag starts after 5px, so a normal click does nothing
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
@@ -49,6 +63,25 @@ function ShipmentTable({ shipments }: { shipments: Shipment[] }) {
   order.forEach((id) => {
     tableWidth += widths[id]
   })
+
+  // a single click shows the tip, a double click cancels it
+  function handleRowClick(clickCount: number) {
+    window.clearTimeout(hintTimer.current)
+    // no tip on touch screens, there is no double click
+    const hasMouse = window.matchMedia('(pointer: fine)').matches
+    if (clickCount > 1 || !hasMouse || !showRowHint) {
+      setIsHintOpen(false)
+      return
+    }
+    // waits, because this click may be the first half of a double click
+    hintTimer.current = window.setTimeout(() => setIsHintOpen(true), doubleClickTime)
+  }
+
+  // turns the tip off, the account menu can turn it on again
+  function hideHintForever() {
+    dispatch(rowHintChanged(false))
+    setIsHintOpen(false)
+  }
 
   // moves the dragged column to where it was dropped
   function handleDragEnd({ active, over }: DragEndEvent) {
@@ -93,6 +126,8 @@ function ShipmentTable({ shipments }: { shipments: Shipment[] }) {
                       width: { xs: 90, sm: trackingWidth },
                     }}
                   >
+                    {/* the pin shows that this column stays in place */}
+                    <PushPinIcon sx={{ fontSize: 14, mr: 0.5, verticalAlign: 'text-bottom' }} />
                     Tracking ID
                   </TableCell>
                   {order.map((id) => (
@@ -131,6 +166,7 @@ function ShipmentTable({ shipments }: { shipments: Shipment[] }) {
                     shipment={shipment}
                     order={order}
                     isStriped={index % 2 === 1}
+                    onRowClick={handleRowClick}
                   />
                 ))}
 
@@ -151,6 +187,24 @@ function ShipmentTable({ shipments }: { shipments: Shipment[] }) {
           </TableContainer>
         </SortableContext>
       </DndContext>
+
+      <Snackbar
+        open={isHintOpen}
+        autoHideDuration={4000}
+        // a click on another row must not close the tip it just opened
+        onClose={(_event, reason) => {
+          if (reason !== 'clickaway') {
+            setIsHintOpen(false)
+          }
+        }}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+        message="Double-click a row to see details"
+        action={
+          <Button size="small" color="inherit" onClick={hideHintForever}>
+            Don&apos;t show again
+          </Button>
+        }
+      />
     </>
   )
 }
