@@ -14,7 +14,14 @@ type ApiUser = {
 type ApiCart = {
   id: number
   discountedTotal: number
-  products: { id: number; title: string; quantity: number; price: number; total: number }[]
+  products: {
+    id: number
+    title: string
+    quantity: number
+    price: number
+    total: number
+    thumbnail: string
+  }[]
 }
 
 const firstTrackingNumber = 1001
@@ -52,6 +59,7 @@ function buildShipment(user: ApiUser, cart: ApiCart, index: number): Shipment {
       quantity: product.quantity,
       price: product.price,
       subtotal: product.total,
+      thumbnail: product.thumbnail,
     })),
     codAmount: cart.discountedTotal,
     assignedDriverId: isAssigned ? driverId : null,

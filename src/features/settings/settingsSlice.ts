@@ -1,4 +1,5 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
+import { saveToStorage } from '../../lib/storage'
 
 const storageKey = 'dispatch-settings'
 
@@ -16,7 +17,7 @@ function loadSettings(): Settings {
 
 // saves settings in the browser
 export function saveSettings(settings: Settings) {
-  localStorage.setItem(storageKey, JSON.stringify(settings))
+  saveToStorage(storageKey, settings)
 }
 
 // keeps the choices from the account menu

@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
 import TruncatedText from '../../components/TruncatedText'
-import { formatItems, formatMoney } from '../shipments/format'
+import { formatMoney } from '../shipments/format'
 import type { Shipment } from '../shipments/types'
+import ItemsPopover from './ItemsPopover'
 import { DriverSelect, PrioritySelect, StatusSelect } from './ShipmentSelects'
 
 export type ColumnId =
@@ -34,7 +35,7 @@ export const columns: Record<ColumnId, Column> = {
   items: {
     label: 'Items',
     width: 165,
-    render: (shipment) => <TruncatedText text={formatItems(shipment.items)} />,
+    render: (shipment) => <ItemsPopover shipment={shipment} />,
   },
   cod: {
     label: 'COD Total',

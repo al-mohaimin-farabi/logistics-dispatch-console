@@ -1,3 +1,4 @@
+import Inventory2Icon from '@mui/icons-material/Inventory2Outlined'
 import KeyboardArrowDown from '@mui/icons-material/KeyboardArrowDown'
 import KeyboardArrowUp from '@mui/icons-material/KeyboardArrowUp'
 import { Box, Button, Card, CardContent, Collapse, Divider, Stack, Typography } from '@mui/material'
@@ -7,7 +8,7 @@ import { formatMoney } from '../shipments/format'
 import ItemsTable from '../shipments/ItemsTable'
 import type { Shipment } from '../shipments/types'
 import ShipmentDetails from './ShipmentDetails'
-import { failedColor } from './tableStyles'
+import { failedColor } from '../shipments/colors'
 
 // one shipment as a card, used on phones
 function ShipmentCard({ shipment }: { shipment: Shipment }) {
@@ -46,6 +47,7 @@ function ShipmentCard({ shipment }: { shipment: Shipment }) {
           color="inherit"
           disableElevation
           aria-expanded={isOpen}
+          startIcon={<Inventory2Icon />}
           endIcon={isOpen ? <KeyboardArrowUp /> : <KeyboardArrowDown />}
           onClick={() => setIsOpen(!isOpen)}
           sx={{ mt: 1.5 }}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { saveToStorage } from '../../lib/storage'
 import { columns, type ColumnId } from './columns'
 
 const storageKey = 'dispatch-columns'
@@ -45,7 +46,7 @@ export function useColumnSettings() {
     if (isSameAsDefault(settings)) {
       localStorage.removeItem(storageKey)
     } else {
-      localStorage.setItem(storageKey, JSON.stringify(settings))
+      saveToStorage(storageKey, settings)
     }
   }, [settings])
 

@@ -1,3 +1,4 @@
+import CloseIcon from '@mui/icons-material/Close'
 import {
   Button,
   Dialog,
@@ -48,7 +49,9 @@ function ShipmentDialog({ shipment, isOpen, onClose }: ShipmentDialogProps) {
         </Typography>
       </DialogContent>
       <DialogActions>
-        <Button onClick={onClose}>Close</Button>
+        <Button startIcon={<CloseIcon />} onClick={onClose}>
+          Close
+        </Button>
       </DialogActions>
     </Dialog>
   )

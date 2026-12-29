@@ -46,6 +46,17 @@ const shipmentsSlice = createSlice({
       }
       shipment.status = status
     },
+    stopFailed(state, action: PayloadAction<{ id: number; note: string }>) {
+      const shipment = state.entities[action.payload.id]
+      shipment.status = 'Failed'
+      shipment.driverNote = action.payload.note
+    },
+    // the ids come in the new order of the driver's route
+    routeReordered(state, action: PayloadAction<number[]>) {
+      action.payload.forEach((id, index) => {
+        state.entities[id].routeOrder = index + 1
+      })
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -62,7 +73,7 @@ const shipmentsSlice = createSlice({
   },
 })
 
-export const { priorityChanged, statusChanged } = shipmentsSlice.actions
+export const { priorityChanged, statusChanged, stopFailed, routeReordered } = shipmentsSlice.actions
 
 // returns all shipments as a list
 export const { selectAll: selectAllShipments } = shipmentsAdapter.getSelectors(

@@ -1,3 +1,6 @@
+import TableChartIcon from '@mui/icons-material/TableChartOutlined'
+import ViewAgendaIcon from '@mui/icons-material/ViewAgendaOutlined'
+import ViewListIcon from '@mui/icons-material/ViewListOutlined'
 import {
   List,
   Paper,
@@ -58,16 +61,20 @@ function ShipmentView({ shipments }: { shipments: Shipment[] }) {
       <ToggleButtonGroup
         fullWidth
         size="small"
+        color="primary"
         value={view}
-        sx={{ mb: 1.5, bgcolor: 'background.paper' }}
+        sx={{ mb: 1.5, bgcolor: 'grey.200' }}
       >
         <ToggleButton value="list" onClick={() => setView('list')}>
+          <ViewListIcon fontSize="small" sx={{ mr: 0.75 }} />
           List
         </ToggleButton>
         <ToggleButton value="cards" onClick={() => setView('cards')}>
+          <ViewAgendaIcon fontSize="small" sx={{ mr: 0.75 }} />
           Cards
         </ToggleButton>
         <ToggleButton value="table" onClick={() => setView('table')}>
+          <TableChartIcon fontSize="small" sx={{ mr: 0.75 }} />
           Table
         </ToggleButton>
       </ToggleButtonGroup>

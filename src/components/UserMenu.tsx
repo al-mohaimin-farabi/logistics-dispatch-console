@@ -17,22 +17,21 @@ import { useState } from 'react'
 import { useAppDispatch, useAppSelector } from '../app/hooks'
 import type { Role } from '../features/auth/roles'
 import { rowHintChanged } from '../features/settings/settingsSlice'
-import { filtersCleared } from '../features/shipments/filtersSlice'
-import { seedShipments } from '../features/shipments/seedShipments'
 import { auth } from '../lib/firebase'
+import ResetDataDialog from './ResetDataDialog'
 
 // round button with the user initials, opens a small menu
 function UserMenu({ email, role }: { email: string; role: Role }) {
   const dispatch = useAppDispatch()
   const showRowHint = useAppSelector((state) => state.settings.showRowHint)
   const [anchor, setAnchor] = useState<HTMLElement | null>(null)
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false)
   const initials = email.slice(0, 2).toUpperCase()
 
-  // gets fresh shipments from DummyJSON, all changes are replaced
-  function resetDemoData() {
-    dispatch(filtersCleared())
-    dispatch(seedShipments())
+  // closes the menu and asks first
+  function askToReset() {
     setAnchor(null)
+    setIsConfirmOpen(true)
   }
 
   return (
@@ -70,7 +69,7 @@ function UserMenu({ email, role }: { email: string; role: Role }) {
             <Switch size="small" checked={showRowHint} tabIndex={-1} sx={{ ml: 1 }} />
           </MenuItem>
         )}
-        <MenuItem onClick={resetDemoData}>
+        <MenuItem onClick={askToReset}>
           <ListItemIcon>
             <RestartAltIcon fontSize="small" />
           </ListItemIcon>
@@ -83,6 +82,8 @@ function UserMenu({ email, role }: { email: string; role: Role }) {
           Logout
         </MenuItem>
       </Menu>
+
+      <ResetDataDialog isOpen={isConfirmOpen} onClose={() => setIsConfirmOpen(false)} />
     </>
   )
 }

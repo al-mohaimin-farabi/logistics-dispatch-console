@@ -1,3 +1,4 @@
+import LockIcon from '@mui/icons-material/LockOutlined'
 import Visibility from '@mui/icons-material/Visibility'
 import VisibilityOff from '@mui/icons-material/VisibilityOff'
 import { IconButton, InputAdornment, TextField } from '@mui/material'
@@ -37,7 +38,16 @@ function PasswordField({ value, error, disabled, onChange }: PasswordFieldProps)
       error={Boolean(error)}
       helperText={error}
       disabled={disabled}
-      slotProps={{ input: { endAdornment: toggleButton } }}
+      slotProps={{
+        input: {
+          startAdornment: (
+            <InputAdornment position="start">
+              <LockIcon />
+            </InputAdornment>
+          ),
+          endAdornment: toggleButton,
+        },
+      }}
     />
   )
 }

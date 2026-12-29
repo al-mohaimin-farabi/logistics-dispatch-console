@@ -1,3 +1,4 @@
+import FilterAltOffIcon from '@mui/icons-material/FilterAltOffOutlined'
 import { Button, Stack } from '@mui/material'
 import { useAppDispatch, useAppSelector } from '../../app/hooks'
 import { filtersChanged, filtersCleared } from '../shipments/filtersSlice'
@@ -54,7 +55,12 @@ function ShipmentFilters() {
         onChange={(value) => dispatch(filtersChanged({ city: value }))}
       />
       {isFiltering && (
-        <Button variant="contained" disableElevation onClick={() => dispatch(filtersCleared())}>
+        <Button
+          variant="contained"
+          disableElevation
+          startIcon={<FilterAltOffIcon />}
+          onClick={() => dispatch(filtersCleared())}
+        >
           Clear filters
         </Button>
       )}

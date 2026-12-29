@@ -12,6 +12,7 @@ export type ParcelItem = {
   quantity: number
   price: number
   subtotal: number
+  thumbnail: string
 }
 
 export type Shipment = {

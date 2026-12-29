@@ -42,6 +42,11 @@ export const selectDriverQueue = createSelector([selectAllShipments], (shipments
     .sort((first, second) => first.routeOrder - second.routeOrder),
 )
 
+// cash of all these shipments together
+function sumCod(shipments: Shipment[]) {
+  return shipments.reduce((total, shipment) => total + shipment.codAmount, 0)
+}
+
 // the three numbers on top of the driver page
 export const selectDriverSummary = createSelector([selectDriverQueue], (stops) => {
   const delivered = stops.filter((stop) => stop.status === 'Delivered')
@@ -51,7 +56,40 @@ export const selectDriverSummary = createSelector([selectDriverQueue], (stops) =
   return {
     assigned: stops.length,
     completed: delivered.length,
-    cashToCollect: waiting.reduce((total, stop) => total + stop.codAmount, 0),
+    cashToCollect: sumCod(waiting),
+  }
+})
+
+// how many shipments have each status, for the status buttons
+export const selectStatusCounts = createSelector([selectAllShipments], (shipments) => {
+  const counts = {
+    All: shipments.length,
+    Unassigned: 0,
+    'Out for Delivery': 0,
+    Delivered: 0,
+    Failed: 0,
+  }
+  shipments.forEach((shipment) => {
+    counts[shipment.status] += 1
+  })
+  return counts
+})
+
+// the numbers on top of the admin page
+export const selectFleetSummary = createSelector([selectAllShipments], (shipments) => {
+  const out = shipments.filter((shipment) => shipment.status === 'Out for Delivery')
+  const delivered = shipments.filter((shipment) => shipment.status === 'Delivered')
+
+  return {
+    total: shipments.length,
+    unassigned: shipments.filter((shipment) => shipment.status === 'Unassigned').length,
+    out: out.length,
+    express: out.filter((shipment) => shipment.priority === 'Express').length,
+    fragile: out.filter((shipment) => shipment.priority === 'Fragile').length,
+    delivered: delivered.length,
+    failed: shipments.filter((shipment) => shipment.status === 'Failed').length,
+    toCollect: sumCod(out),
+    collected: sumCod(delivered),
   }
 })
 

@@ -7,7 +7,8 @@ import ItemsTable from '../shipments/ItemsTable'
 import type { Shipment } from '../shipments/types'
 import { columns, type ColumnId } from './columns'
 import ShipmentDialog from './ShipmentDialog'
-import { failedColor, pinnedLeft, pinnedRight } from './tableStyles'
+import { failedColor, hoverColor } from '../shipments/colors'
+import { pinnedLeft, pinnedRight } from './tableStyles'
 
 // failed rows are red, the others take turns between grey and white
 function getRowColor(isFailed: boolean, isStriped: boolean) {
@@ -43,7 +44,7 @@ function ShipmentRow({ shipment, order, isStriped, onRowClick }: ShipmentRowProp
   return (
     <>
       <TableRow
-        sx={{ ...cellColor, '&:hover > td': { bgcolor: '#e8f1fb' } }}
+        sx={{ ...cellColor, '&:hover > td': { bgcolor: hoverColor } }}
         onClick={(event) => {
           if (isPlainRowClick(event)) {
             onRowClick(event.detail)

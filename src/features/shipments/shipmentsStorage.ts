@@ -1,6 +1,8 @@
+import { saveToStorage } from '../../lib/storage'
 import type { Shipment } from './types'
 
-const storageKey = 'dispatch-shipments'
+// v2 added product pictures, so older saved shipments are loaded fresh
+const storageKey = 'dispatch-shipments-v2'
 
 // reads saved shipments, empty list if nothing is saved or data is broken
 export function loadSavedShipments(): Shipment[] {
@@ -14,5 +16,5 @@ export function loadSavedShipments(): Shipment[] {
 
 // saves shipments in the browser
 export function saveShipments(shipments: Shipment[]) {
-  localStorage.setItem(storageKey, JSON.stringify(shipments))
+  saveToStorage(storageKey, shipments)
 }

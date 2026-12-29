@@ -1,6 +1,7 @@
 import { useDroppable } from '@dnd-kit/core'
 import { Box, Chip, Paper, Stack, Typography } from '@mui/material'
 import type { ReactNode } from 'react'
+import { hoverColor } from '../shipments/colors'
 
 type BoardColumnProps = {
   id: 'pool' | 'queue'
@@ -34,7 +35,7 @@ function BoardColumn({ id, title, shown, total, emptyText, children }: BoardColu
           borderRadius: 1,
           border: '2px dashed',
           borderColor: isOver ? 'primary.main' : 'transparent',
-          bgcolor: isOver ? '#e8f1fb' : 'grey.100',
+          bgcolor: isOver ? hoverColor : 'grey.100',
         }}
       >
         <Stack spacing={1}>{children}</Stack>

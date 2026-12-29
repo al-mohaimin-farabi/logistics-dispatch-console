@@ -8,7 +8,7 @@ import ItemsTable from '../shipments/ItemsTable'
 import { StatusChip } from '../shipments/ShipmentChips'
 import type { Shipment } from '../shipments/types'
 import ShipmentDetails from './ShipmentDetails'
-import { failedColor } from './tableStyles'
+import { failedColor } from '../shipments/colors'
 
 // short summary of a shipment on phones, tap to see more
 function ShipmentListItem({ shipment }: { shipment: Shipment }) {

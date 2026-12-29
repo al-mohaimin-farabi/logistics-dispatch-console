@@ -1,4 +1,5 @@
-import LocalShippingIcon from '@mui/icons-material/LocalShipping'
+import LoginIcon from '@mui/icons-material/Login'
+import MailIcon from '@mui/icons-material/MailOutlined'
 import {
   Alert,
   Box,
@@ -6,16 +7,19 @@ import {
   Card,
   CardContent,
   Divider,
+  InputAdornment,
   Stack,
   TextField,
   Typography,
 } from '@mui/material'
 import { signInWithEmailAndPassword } from 'firebase/auth'
 import { useState, type SubmitEvent } from 'react'
-import { Navigate } from 'react-router'
 import { useAppSelector } from '../../app/hooks'
+import Logo from '../../components/Logo'
+import Redirect from '../../components/Redirect'
 import { auth } from '../../lib/firebase'
-import { demoAccounts } from './demoAccounts'
+import DemoButtons from './DemoButtons'
+import LoginBackground from './LoginBackground'
 import { getFieldErrors, getLoginErrorMessage } from './loginHelpers'
 import PasswordField from './PasswordField'
 import { homePaths } from './roles'
@@ -32,7 +36,7 @@ function LoginPage() {
   const user = useAppSelector((state) => state.auth.user)
 
   if (user) {
-    return <Navigate to={homePaths[user.role]} replace />
+    return <Redirect to={homePaths[user.role]} />
   }
 
   // puts a demo email and password into the form
@@ -73,18 +77,26 @@ function LoginPage() {
         justifyContent: 'center',
         p: 2,
         bgcolor: 'grey.100',
+        position: 'relative',
+        overflow: 'hidden',
       }}
     >
-      <Card variant="outlined" sx={{ width: '100%', maxWidth: 400 }}>
+      <LoginBackground />
+      {/* relative keeps the card above the lines */}
+      <Card
+        variant="outlined"
+        sx={{ position: 'relative', width: '100%', maxWidth: 420, boxShadow: 3 }}
+      >
         <CardContent sx={{ p: { xs: 3, sm: 4 } }}>
           <Stack component="form" spacing={2} noValidate onSubmit={handleSubmit}>
             <Box sx={{ textAlign: 'center', mb: 1 }}>
-              <LocalShippingIcon color="primary" sx={{ fontSize: 48 }} />
-              <Typography variant="h5" component="h1">
+              <Logo size={56} />
+              <Typography variant="h5" component="h1" sx={{ mt: 1 }}>
                 Dispatch Console
               </Typography>
-              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                Log in to manage deliveries
+              <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>
+                Log in as the dispatch manager to assign parcels, or as the driver to run your
+                route.
               </Typography>
             </Box>
 
@@ -99,6 +111,15 @@ function LoginPage() {
               error={Boolean(fieldErrors.email)}
               helperText={fieldErrors.email}
               disabled={isLoading}
+              slotProps={{
+                input: {
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <MailIcon />
+                    </InputAdornment>
+                  ),
+                },
+              }}
             />
             <PasswordField
               value={password}
@@ -107,32 +128,20 @@ function LoginPage() {
               disabled={isLoading}
             />
 
-            <Button type="submit" variant="contained" size="large" loading={isLoading}>
+            <Button
+              type="submit"
+              variant="contained"
+              size="large"
+              startIcon={<LoginIcon />}
+              loading={isLoading}
+              loadingPosition="start"
+            >
               Log in
             </Button>
 
             <Divider sx={{ color: 'text.secondary', typography: 'body2' }}>Demo accounts</Divider>
 
-            <Stack direction="row" spacing={1}>
-              <Button
-                fullWidth
-                variant="outlined"
-                size="large"
-                disabled={isLoading}
-                onClick={() => fillDemoAccount(demoAccounts.admin)}
-              >
-                Fill admin
-              </Button>
-              <Button
-                fullWidth
-                variant="outlined"
-                size="large"
-                disabled={isLoading}
-                onClick={() => fillDemoAccount(demoAccounts.driver)}
-              >
-                Fill driver
-              </Button>
-            </Stack>
+            <DemoButtons disabled={isLoading} onFill={fillDemoAccount} />
           </Stack>
         </CardContent>
       </Card>

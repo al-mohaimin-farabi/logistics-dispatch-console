@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes, useLocation } from 'react-router'
-import { LoginSkeleton, PageSkeleton } from '../components/Skeletons'
+import NotFoundPage from '../components/NotFoundPage'
+import { RouteSkeleton } from '../components/Skeletons'
 import AdminPage from '../features/admin/AdminPage'
 import LoginPage from '../features/auth/LoginPage'
 import RequireRole from '../features/auth/RequireRole'
@@ -15,7 +16,7 @@ function App() {
 
   // routes wait here, so a refresh does not send a logged in user to /login
   if (isChecking) {
-    return pathname === '/login' ? <LoginSkeleton /> : <PageSkeleton />
+    return <RouteSkeleton pathname={pathname} />
   }
 
   return (
@@ -27,7 +28,8 @@ function App() {
       <Route element={<RequireRole role="user" />}>
         <Route path="/workspace" element={<WorkspacePage />} />
       </Route>
-      <Route path="*" element={<Navigate to="/login" replace />} />
+      <Route path="/" element={<Navigate to="/login" replace />} />
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   )
 }

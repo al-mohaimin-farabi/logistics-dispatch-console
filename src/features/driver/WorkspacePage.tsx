@@ -1,8 +1,10 @@
 import { Box, Typography } from '@mui/material'
+import { DriverSkeleton } from '../../components/Skeletons'
 import ShipmentsGate from '../shipments/ShipmentsGate'
+import RouteList from './RouteList'
 import RouteSummary from './RouteSummary'
 
-// driver page, the route summary on top
+// driver page, the route summary and the list of stops
 function WorkspacePage() {
   return (
     <Box sx={{ p: { xs: 1.5, sm: 3 } }}>
@@ -15,8 +17,9 @@ function WorkspacePage() {
         </Typography>
       </Box>
 
-      <ShipmentsGate>
+      <ShipmentsGate skeleton={<DriverSkeleton />}>
         <RouteSummary />
+        <RouteList />
       </ShipmentsGate>
     </Box>
   )

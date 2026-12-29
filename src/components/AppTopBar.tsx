@@ -1,9 +1,9 @@
-import LocalShippingIcon from '@mui/icons-material/LocalShipping'
 import LogoutIcon from '@mui/icons-material/Logout'
 import { AppBar, Box, Button, Chip, Toolbar, Typography } from '@mui/material'
 import { signOut } from 'firebase/auth'
-import type { Role } from '../features/auth/roles'
+import { pageWidths, type Role } from '../features/auth/roles'
 import { auth } from '../lib/firebase'
+import Logo from './Logo'
 import UserMenu from './UserMenu'
 
 // top bar with the role, logout and account menu
@@ -11,8 +11,12 @@ function AppTopBar({ email, role }: { email: string; role: Role }) {
   return (
     <AppBar position="static">
       {/* same side space as the pages under it */}
-      <Toolbar sx={{ px: { xs: 1.5, sm: 3 } }}>
-        <LocalShippingIcon sx={{ mr: 1, display: { xs: 'none', sm: 'block' } }} />
+      <Toolbar
+        sx={{ px: { xs: 1.5, sm: 3 }, width: '100%', maxWidth: pageWidths[role], mx: 'auto' }}
+      >
+        <Box sx={{ mr: 1.5, display: { xs: 'none', sm: 'flex' } }}>
+          <Logo size={32} isInverted />
+        </Box>
         <Typography variant="h6" noWrap sx={{ mr: 1.5 }}>
           Dispatch Console
         </Typography>
