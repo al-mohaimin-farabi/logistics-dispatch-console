@@ -1,59 +1,87 @@
 import KeyboardArrowDown from '@mui/icons-material/KeyboardArrowDown'
 import KeyboardArrowUp from '@mui/icons-material/KeyboardArrowUp'
+import VisibilityIcon from '@mui/icons-material/Visibility'
 import { Box, Collapse, IconButton, TableCell, TableRow, Typography } from '@mui/material'
 import { useState } from 'react'
-import TruncatedText from '../../components/TruncatedText'
-import { formatMoney } from '../shipments/formatMoney'
 import ItemsTable from '../shipments/ItemsTable'
 import type { Shipment } from '../shipments/types'
-import { PrioritySelect, StatusSelect } from './ShipmentSelects'
-import { pinnedLeft, pinnedRight } from './tableStyles'
+import { columns, type ColumnId } from './columns'
+import ShipmentDialog from './ShipmentDialog'
+import { failedColor, pinnedLeft, pinnedRight } from './tableStyles'
+
+// failed rows are red, the others take turns between grey and white
+function getRowColor(isFailed: boolean, isStriped: boolean) {
+  if (isFailed) {
+    return failedColor
+  }
+  if (isStriped) {
+    return 'grey.100'
+  }
+  return 'background.paper'
+}
+
+type ShipmentRowProps = {
+  shipment: Shipment
+  order: ColumnId[]
+  isStriped: boolean
+}
 
 // one shipment row, and its items when opened
-function ShipmentRow({ shipment }: { shipment: Shipment }) {
+function ShipmentRow({ shipment, order, isStriped }: ShipmentRowProps) {
   const [isOpen, setIsOpen] = useState(false)
-  const itemsSummary = shipment.items.map((item) => `${item.quantity} x ${item.title}`).join(', ')
+  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  // set on the cells, so pinned cells get the same colour as the row
+  const cellColor = { '& > td': { bgcolor: getRowColor(shipment.status === 'Failed', isStriped) } }
 
   return (
     <>
-      <TableRow>
-        <TableCell sx={{ ...pinnedLeft, px: { xs: 1, sm: 2 } }}>{shipment.trackingId}</TableCell>
-        <TableCell>
-          <TruncatedText text={shipment.recipientName} />
+      <TableRow sx={{ ...cellColor, '&:hover > td': { bgcolor: '#e8f1fb' } }}>
+        <TableCell sx={{ ...pinnedLeft, px: { xs: 1, sm: 2 }, fontWeight: 600 }}>
+          {shipment.trackingId}
         </TableCell>
-        <TableCell>
-          <TruncatedText text={shipment.street} />
-        </TableCell>
-        <TableCell>
-          <TruncatedText text={`${shipment.city}, ${shipment.postalCode}`} />
-        </TableCell>
-        <TableCell>
-          <TruncatedText text={itemsSummary} />
-        </TableCell>
-        <TableCell align="right">{formatMoney(shipment.codAmount)}</TableCell>
-        <TableCell>
-          <PrioritySelect shipment={shipment} />
-        </TableCell>
-        <TableCell>
-          <StatusSelect shipment={shipment} />
-        </TableCell>
-        <TableCell align="center" sx={{ ...pinnedRight, px: 0.5 }}>
+        {order.map((id) => (
+          <TableCell key={id} align={columns[id].align}>
+            {columns[id].render(shipment)}
+          </TableCell>
+        ))}
+        <TableCell align="center" sx={{ ...pinnedRight, px: 0.5, whiteSpace: 'nowrap' }}>
+          {/* phones have less room, their list and card views show the same details */}
+          <IconButton
+            size="small"
+            aria-label={`View details of ${shipment.trackingId}`}
+            onClick={() => setIsDialogOpen(true)}
+            sx={{
+              display: { xs: 'none', sm: 'inline-flex' },
+              mr: 0.5,
+              bgcolor: 'grey.300',
+              '&:hover': { bgcolor: 'grey.400' },
+            }}
+          >
+            <VisibilityIcon fontSize="small" />
+          </IconButton>
           <IconButton
             size="small"
             aria-label={`${isOpen ? 'Hide' : 'Show'} items of ${shipment.trackingId}`}
             aria-expanded={isOpen}
             onClick={() => setIsOpen(!isOpen)}
+            sx={{ bgcolor: 'grey.300', '&:hover': { bgcolor: 'grey.400' } }}
           >
             {isOpen ? <KeyboardArrowUp /> : <KeyboardArrowDown />}
           </IconButton>
         </TableCell>
       </TableRow>
 
-      <TableRow>
-        <TableCell colSpan={9} sx={{ py: 0, borderBottom: isOpen ? undefined : 0 }}>
+      <ShipmentDialog
+        shipment={shipment}
+        isOpen={isDialogOpen}
+        onClose={() => setIsDialogOpen(false)}
+      />
+
+      <TableRow sx={cellColor}>
+        <TableCell colSpan={order.length + 2} sx={{ p: 0, borderBottom: isOpen ? undefined : 0 }}>
           <Collapse in={isOpen} unmountOnExit>
-            {/* stays visible even when the table is scrolled sideways */}
-            <Box sx={{ position: 'sticky', left: 16, width: { xs: 280, sm: 560 }, py: 1 }}>
+            {/* stays visible when scrolled sideways, left 0 stops a jump while opening */}
+            <Box sx={{ position: 'sticky', left: 0, width: { xs: 300, sm: 580 }, px: 2, py: 1 }}>
               <Typography variant="body2" sx={{ color: 'text.secondary', mb: 1 }}>
                 {shipment.company} | {shipment.phone}
               </Typography>

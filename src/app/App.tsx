@@ -1,5 +1,5 @@
-import { Box, CircularProgress } from '@mui/material'
-import { Navigate, Route, Routes } from 'react-router'
+import { Navigate, Route, Routes, useLocation } from 'react-router'
+import { LoginSkeleton, PageSkeleton } from '../components/Skeletons'
 import AdminPage from '../features/admin/AdminPage'
 import LoginPage from '../features/auth/LoginPage'
 import RequireRole from '../features/auth/RequireRole'
@@ -11,21 +11,11 @@ import { useAppSelector } from './hooks'
 function App() {
   useAuthListener()
   const isChecking = useAppSelector((state) => state.auth.isChecking)
+  const { pathname } = useLocation()
 
   // routes wait here, so a refresh does not send a logged in user to /login
   if (isChecking) {
-    return (
-      <Box
-        sx={{
-          minHeight: '100dvh',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        <CircularProgress aria-label="Checking login" />
-      </Box>
-    )
+    return pathname === '/login' ? <LoginSkeleton /> : <PageSkeleton />
   }
 
   return (

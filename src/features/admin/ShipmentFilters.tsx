@@ -23,11 +23,12 @@ function FilterSelect({ label, value, options, onChange }: FilterSelectProps) {
     <TextField
       select
       size="small"
+      variant="filled"
       label={label}
       value={value}
       onChange={(event) => onChange(event.target.value)}
-      // two dropdowns fit side by side on a phone
-      sx={{ flex: { xs: '1 1 140px', sm: '0 0 180px' } }}
+      // three dropdowns fit in one line on a phone
+      sx={{ flex: { xs: '1 1 100px', sm: '0 0 180px' } }}
     >
       <MenuItem value="All">All</MenuItem>
       {options.map((option) => (
@@ -52,9 +53,10 @@ function ShipmentFilters() {
     filters.city !== 'All'
 
   return (
-    <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', mb: 1 }}>
+    <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
       <TextField
         size="small"
+        variant="filled"
         label="Search tracking ID or recipient"
         value={filters.search}
         onChange={(event) => dispatch(filtersChanged({ search: event.target.value }))}
@@ -89,7 +91,11 @@ function ShipmentFilters() {
         options={cities}
         onChange={(value) => dispatch(filtersChanged({ city: value }))}
       />
-      {isFiltering && <Button onClick={() => dispatch(filtersCleared())}>Clear filters</Button>}
+      {isFiltering && (
+        <Button variant="contained" disableElevation onClick={() => dispatch(filtersCleared())}>
+          Clear filters
+        </Button>
+      )}
     </Stack>
   )
 }

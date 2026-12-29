@@ -1,5 +1,5 @@
 import { Table, TableBody, TableCell, TableHead, TableRow } from '@mui/material'
-import { formatMoney } from './formatMoney'
+import { formatMoney } from './format'
 import type { ParcelItem } from './types'
 
 // small table of the products inside one parcel

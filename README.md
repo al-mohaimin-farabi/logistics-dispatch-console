@@ -11,6 +11,11 @@ A delivery route console with two roles. The admin (dispatch manager) gives ship
 - Admin table with pinned columns, shortened text with tooltips and expandable parcel items
 - Search by tracking ID or recipient, and filters for status, priority and city
 - Priority and status can be changed directly in the table
+- On phones, shipments can be seen as a list, cards or a table
+- Account menu with "Reset demo data" to start again with fresh shipments
+- Skeleton loading screens
+- Table columns can be dragged into a new order and resized
+- A details popup for each shipment
 
 ## Built with
 
@@ -27,7 +32,7 @@ The login page also has "Fill admin" and "Fill driver" buttons.
 
 ## Run it on your computer
 
-You need Node.js 22.22 or newer.
+You need Node.js 24.12 or newer.
 
 1. Clone and install
 
