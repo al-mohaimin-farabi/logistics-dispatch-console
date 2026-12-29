@@ -1,75 +1,64 @@
-# React + TypeScript + Vite
+# Logistics Dispatch Console
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A delivery route console with two roles. The admin (dispatch manager) gives shipments to the driver, and the driver works through the route.
 
-Currently, two official plugins are available:
+## Features so far
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Email and password login with Firebase
+- Admin and driver roles, with protected pages
+- Shipments loaded from DummyJSON into Redux
 
-## React Compiler
+## Built with
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React, TypeScript, Vite, Material UI, Redux Toolkit, React Router and Firebase Authentication.
 
-## Expanding the ESLint configuration
+## Demo accounts
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@dispatch.demo | Route#Admin47 |
+| Driver | driver@dispatch.demo | Route#Driver82 |
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+The login page also has "Fill admin" and "Fill driver" buttons.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Run it on your computer
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+You need Node.js 22.22 or newer.
 
-```
+1. Clone and install
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+   ```bash
+   git clone https://github.com/al-mohaimin-farabi/logistics-dispatch-console.git
+   cd logistics-dispatch-console
+   npm install
+   ```
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+2. Set up Firebase
+   - Create a project in the [Firebase console](https://console.firebase.google.com)
+   - In Authentication, enable Email/Password
+   - Add the two demo accounts from the table above
+   - In Project settings, add a web app and keep its config values
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+3. Copy `.env.example` to `.env.local` and fill in the values
 
-```
+   | Variable | Where to find it |
+   |---|---|
+   | `VITE_FIREBASE_API_KEY` | web app config, `apiKey` |
+   | `VITE_FIREBASE_AUTH_DOMAIN` | web app config, `authDomain` |
+   | `VITE_FIREBASE_PROJECT_ID` | web app config, `projectId` |
+   | `VITE_FIREBASE_APP_ID` | web app config, `appId` |
+   | `VITE_DRIVER_UID` | Authentication, Users, the driver's User UID |
+
+4. Start the app
+
+   ```bash
+   npm run dev
+   ```
+
+## Other commands
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Type check and production build |
+| `npm run preview` | Serve the production build |
+| `npm run lint` | Run ESLint |
