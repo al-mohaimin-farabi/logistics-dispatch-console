@@ -17,7 +17,7 @@ function RequireRole({ role }: { role: Role }) {
 
   return (
     <>
-      <AppTopBar email={user.email} />
+      <AppTopBar email={user.email} role={user.role} />
       <Outlet />
     </>
   )

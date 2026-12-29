@@ -1,5 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
-import type { Shipment, ShipmentPriority } from './types'
+import { driverId } from './driver'
+import { priorities, type Shipment } from './types'
 
 type ApiUser = {
   firstName: string
@@ -15,7 +16,6 @@ type ApiCart = {
   products: { id: number; title: string; quantity: number; price: number; total: number }[]
 }
 
-const priorities: ShipmentPriority[] = ['Standard', 'Express', 'Fragile']
 const firstTrackingNumber = 1001
 // parcels the driver already has when the app starts
 const startingStops = 3
@@ -31,7 +31,6 @@ async function getJson(url: string) {
 
 // makes one shipment from a user and a cart
 function buildShipment(user: ApiUser, cart: ApiCart, index: number): Shipment {
-  const driverId = import.meta.env.VITE_DRIVER_UID
   // the first ones go to the driver, so the driver page is not empty
   const isAssigned = Boolean(driverId) && index < startingStops
 

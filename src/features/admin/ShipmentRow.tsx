@@ -5,8 +5,8 @@ import { useState } from 'react'
 import TruncatedText from '../../components/TruncatedText'
 import { formatMoney } from '../shipments/formatMoney'
 import ItemsTable from '../shipments/ItemsTable'
-import { PriorityChip, StatusChip } from '../shipments/ShipmentChips'
 import type { Shipment } from '../shipments/types'
+import { PrioritySelect, StatusSelect } from './ShipmentSelects'
 import { pinnedLeft, pinnedRight } from './tableStyles'
 
 // one shipment row, and its items when opened
@@ -17,7 +17,7 @@ function ShipmentRow({ shipment }: { shipment: Shipment }) {
   return (
     <>
       <TableRow>
-        <TableCell sx={pinnedLeft}>{shipment.trackingId}</TableCell>
+        <TableCell sx={{ ...pinnedLeft, px: { xs: 1, sm: 2 } }}>{shipment.trackingId}</TableCell>
         <TableCell>
           <TruncatedText text={shipment.recipientName} />
         </TableCell>
@@ -32,12 +32,12 @@ function ShipmentRow({ shipment }: { shipment: Shipment }) {
         </TableCell>
         <TableCell align="right">{formatMoney(shipment.codAmount)}</TableCell>
         <TableCell>
-          <PriorityChip priority={shipment.priority} />
+          <PrioritySelect shipment={shipment} />
         </TableCell>
         <TableCell>
-          <StatusChip status={shipment.status} />
+          <StatusSelect shipment={shipment} />
         </TableCell>
-        <TableCell align="center" sx={pinnedRight}>
+        <TableCell align="center" sx={{ ...pinnedRight, px: 0.5 }}>
           <IconButton
             size="small"
             aria-label={`${isOpen ? 'Hide' : 'Show'} items of ${shipment.trackingId}`}

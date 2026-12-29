@@ -2,6 +2,10 @@ export type ShipmentStatus = 'Unassigned' | 'Out for Delivery' | 'Delivered' | '
 
 export type ShipmentPriority = 'Standard' | 'Express' | 'Fragile'
 
+export const statuses: ShipmentStatus[] = ['Unassigned', 'Out for Delivery', 'Delivered', 'Failed']
+
+export const priorities: ShipmentPriority[] = ['Standard', 'Express', 'Fragile']
+
 export type ParcelItem = {
   id: number
   title: string

@@ -1,8 +1,9 @@
-import { createEntityAdapter, createSlice } from '@reduxjs/toolkit'
+import { createEntityAdapter, createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import type { RootState } from '../../app/store'
+import { driverId } from './driver'
 import { seedShipments } from './seedShipments'
 import { loadSavedShipments } from './shipmentsStorage'
-import type { Shipment } from './types'
+import type { Shipment, ShipmentPriority, ShipmentStatus } from './types'
 
 type LoadStatus = 'idle' | 'loading' | 'done' | 'failed'
 
@@ -19,7 +20,33 @@ function getStartState() {
 const shipmentsSlice = createSlice({
   name: 'shipments',
   initialState: getStartState,
-  reducers: {},
+  reducers: {
+    priorityChanged(state, action: PayloadAction<{ id: number; priority: ShipmentPriority }>) {
+      const shipment = state.entities[action.payload.id]
+      shipment.priority = action.payload.priority
+    },
+    statusChanged(state, action: PayloadAction<{ id: number; status: ShipmentStatus }>) {
+      const { id, status } = action.payload
+      const shipment = state.entities[id]
+
+      if (status === 'Unassigned') {
+        // back to the pool, so no driver and no place in the route
+        shipment.assignedDriverId = null
+        shipment.routeOrder = 0
+      } else if (!shipment.assignedDriverId) {
+        // other status needs a driver, so it goes to the end of the route
+        const orders = Object.values(state.entities).map((item) => item.routeOrder)
+        shipment.assignedDriverId = driverId
+        shipment.routeOrder = Math.max(...orders) + 1
+      }
+
+      // old failure note does not belong to a new status
+      if (status !== 'Failed') {
+        shipment.driverNote = ''
+      }
+      shipment.status = status
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(seedShipments.pending, (state) => {
@@ -34,6 +61,8 @@ const shipmentsSlice = createSlice({
       })
   },
 })
+
+export const { priorityChanged, statusChanged } = shipmentsSlice.actions
 
 // returns all shipments as a list
 export const { selectAll: selectAllShipments } = shipmentsAdapter.getSelectors(
