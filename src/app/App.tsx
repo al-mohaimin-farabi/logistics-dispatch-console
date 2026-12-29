@@ -1,4 +1,4 @@
-import { Typography } from '@mui/material'
+import { Box, CircularProgress } from '@mui/material'
 import { Navigate, Route, Routes } from 'react-router'
 import AdminPage from '../features/admin/AdminPage'
 import LoginPage from '../features/auth/LoginPage'
@@ -13,7 +13,11 @@ function App() {
 
   // routes wait here, so a refresh does not send a logged in user to /login
   if (isChecking) {
-    return <Typography>Checking login...</Typography>
+    return (
+      <Box sx={{ minHeight: '100dvh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <CircularProgress aria-label="Checking login" />
+      </Box>
+    )
   }
 
   return (

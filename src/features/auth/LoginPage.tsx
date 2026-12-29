@@ -1,9 +1,15 @@
+import LocalShippingIcon from '@mui/icons-material/LocalShipping'
+import Visibility from '@mui/icons-material/Visibility'
+import VisibilityOff from '@mui/icons-material/VisibilityOff'
 import {
   Alert,
   Box,
   Button,
   Card,
   CardContent,
+  Divider,
+  IconButton,
+  InputAdornment,
   Stack,
   TextField,
   Typography,
@@ -29,6 +35,7 @@ function getLoginErrorMessage(error: unknown) {
 function LoginPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [fieldErrors, setFieldErrors] = useState(noErrors)
   const [loginError, setLoginError] = useState('')
   const [isLoading, setIsLoading] = useState(false)
@@ -71,42 +78,79 @@ function LoginPage() {
   }
 
   return (
-    <Box sx={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', p: 2 }}>
-      <Card sx={{ width: '100%', maxWidth: 400 }}>
-        <CardContent>
+    <Box
+      sx={{
+        minHeight: '100dvh',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        p: 2,
+        bgcolor: 'grey.100',
+      }}
+    >
+      <Card variant="outlined" sx={{ width: '100%', maxWidth: 400 }}>
+        <CardContent sx={{ p: { xs: 3, sm: 4 } }}>
           <Stack component="form" spacing={2} noValidate onSubmit={handleSubmit}>
-            <Typography variant="h5" component="h1">
-              Dispatch Console
-            </Typography>
+            <Box sx={{ textAlign: 'center', mb: 1 }}>
+              <LocalShippingIcon color="primary" sx={{ fontSize: 48 }} />
+              <Typography variant="h5" component="h1">
+                Dispatch Console
+              </Typography>
+              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                Log in to manage deliveries
+              </Typography>
+            </Box>
 
             {loginError && <Alert severity="error">{loginError}</Alert>}
 
             <TextField
               label="Email"
               type="email"
+              autoComplete="username"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               error={Boolean(fieldErrors.email)}
               helperText={fieldErrors.email}
+              disabled={isLoading}
             />
             <TextField
               label="Password"
-              type="password"
+              type={showPassword ? 'text' : 'password'}
+              autoComplete="current-password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               error={Boolean(fieldErrors.password)}
               helperText={fieldErrors.password}
+              disabled={isLoading}
+              slotProps={{
+                input: {
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <IconButton
+                        edge="end"
+                        aria-label={showPassword ? 'Hide password' : 'Show password'}
+                        onClick={() => setShowPassword(!showPassword)}
+                        disabled={isLoading}
+                      >
+                        {showPassword ? <VisibilityOff /> : <Visibility />}
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                },
+              }}
             />
 
-            <Button type="submit" variant="contained" loading={isLoading}>
+            <Button type="submit" variant="contained" size="large" loading={isLoading}>
               Log in
             </Button>
 
+            <Divider sx={{ color: 'text.secondary', typography: 'body2' }}>Demo accounts</Divider>
+
             <Stack direction="row" spacing={1}>
-              <Button fullWidth variant="outlined" onClick={() => fillDemoAccount(demoAccounts.admin)}>
+              <Button fullWidth variant="outlined" size="large" disabled={isLoading} onClick={() => fillDemoAccount(demoAccounts.admin)}>
                 Fill admin
               </Button>
-              <Button fullWidth variant="outlined" onClick={() => fillDemoAccount(demoAccounts.driver)}>
+              <Button fullWidth variant="outlined" size="large" disabled={isLoading} onClick={() => fillDemoAccount(demoAccounts.driver)}>
                 Fill driver
               </Button>
             </Stack>

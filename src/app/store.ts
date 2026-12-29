@@ -1,9 +1,11 @@
 import { configureStore } from '@reduxjs/toolkit'
 import authReducer from '../features/auth/authSlice'
+import shipmentsReducer from '../features/shipments/shipmentsSlice'
 
 export const store = configureStore({
   reducer: {
     auth: authReducer,
+    shipments: shipmentsReducer,
   },
 })
 
