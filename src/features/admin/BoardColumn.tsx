@@ -4,12 +4,15 @@ import { Box, Chip, Paper, Stack, Typography } from '@mui/material'
 import type { ReactNode } from 'react'
 import EmptyState from '../../components/EmptyState'
 import { hoverColor } from '../shipments/colors'
+import { formatMoney } from '../shipments/format'
 
 type BoardColumnProps = {
   id: 'pool' | 'queue'
   title: string
   shown: number
   total: number
+  // cash of the parcels in this column that is still to be collected
+  cod: number
   // what an empty column says
   emptyIcon: ReactNode
   emptyTitle: string
@@ -23,6 +26,7 @@ function BoardColumn({
   title,
   shown,
   total,
+  cod,
   emptyIcon,
   emptyTitle,
   emptyText,
@@ -32,11 +36,26 @@ function BoardColumn({
 
   return (
     <Paper variant="outlined" sx={{ p: 1.5, height: '100%' }}>
-      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 1 }}>
+      <Stack
+        direction="row"
+        spacing={1}
+        useFlexGap
+        sx={{ flexWrap: 'wrap', alignItems: 'center', mb: 1 }}
+      >
         <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 700 }}>
           {title}
         </Typography>
-        <Chip size="small" label={shown === total ? total : `${shown} of ${total}`} />
+        <Chip
+          size="small"
+          color="primary"
+          label={shown === total ? total : `${shown} of ${total}`}
+          sx={{ fontWeight: 700 }}
+        />
+        {/* pushed to the right end of the heading */}
+        <Chip
+          label={`COD ${formatMoney(cod)}`}
+          sx={{ ml: 'auto', bgcolor: hoverColor, color: 'primary.main', fontWeight: 700 }}
+        />
       </Stack>
 
       <Box

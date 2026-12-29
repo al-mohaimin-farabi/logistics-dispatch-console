@@ -27,7 +27,13 @@ import { useState } from 'react'
 import { useAppDispatch, useAppSelector } from '../../app/hooks'
 import UndoSnackbar from '../../components/UndoSnackbar'
 import { demoAccounts } from '../auth/demoAccounts'
-import { matchesSearch, selectDriverQueue, selectPool } from '../shipments/selectors'
+import {
+  matchesSearch,
+  selectDriverQueue,
+  selectDriverSummary,
+  selectPool,
+  selectPoolCod,
+} from '../shipments/selectors'
 import { PriorityChip } from '../shipments/ShipmentChips'
 import { routeReordered, statusChanged } from '../shipments/shipmentsSlice'
 import {
@@ -48,6 +54,8 @@ function DispatchBoard() {
   const dispatch = useAppDispatch()
   const pool = useAppSelector(selectPool)
   const queue = useAppSelector(selectDriverQueue)
+  const poolCod = useAppSelector(selectPoolCod)
+  const { cashToCollect } = useAppSelector(selectDriverSummary)
   const [dragged, setDragged] = useState<Shipment | null>(null)
   const [search, setSearch] = useState('')
   const [priority, setPriority] = useState('All')
@@ -170,6 +178,7 @@ function DispatchBoard() {
             title="Unassigned Shipments Pool"
             shown={shownPool.length}
             total={pool.length}
+            cod={poolCod}
             emptyIcon={<TaskAltIcon />}
             emptyTitle="All assigned"
             emptyText="Every shipment has a driver."
@@ -185,6 +194,7 @@ function DispatchBoard() {
             title={`Active Driver Queue (${demoAccounts.driver.email})`}
             shown={shownQueue.length}
             total={queue.length}
+            cod={cashToCollect}
             emptyIcon={<LocalShippingIcon />}
             emptyTitle="No stops assigned"
             emptyText="Drag a shipment here, or press its arrow, to give it to the driver."

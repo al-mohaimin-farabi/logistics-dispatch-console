@@ -6,6 +6,11 @@ import type { Shipment } from './types'
 
 const selectFilters = (state: RootState) => state.filters
 
+// cash of all these shipments together
+function sumCod(shipments: Shipment[]) {
+  return shipments.reduce((total, shipment) => total + shipment.codAmount, 0)
+}
+
 // true when the text is in the tracking ID or the recipient name
 export function matchesSearch(shipment: Shipment, search: string) {
   const text = search.trim().toLowerCase()
@@ -35,17 +40,15 @@ export const selectPool = createSelector([selectAllShipments], (shipments) =>
   shipments.filter((shipment) => shipment.status === 'Unassigned'),
 )
 
+// cash of the shipments waiting for a driver
+export const selectPoolCod = createSelector([selectPool], (shipments) => sumCod(shipments))
+
 // shipments the driver has, in route order
 export const selectDriverQueue = createSelector([selectAllShipments], (shipments) =>
   shipments
     .filter((shipment) => shipment.assignedDriverId === driverId)
     .sort((first, second) => first.routeOrder - second.routeOrder),
 )
-
-// cash of all these shipments together
-function sumCod(shipments: Shipment[]) {
-  return shipments.reduce((total, shipment) => total + shipment.codAmount, 0)
-}
 
 // the three numbers on top of the driver page
 export const selectDriverSummary = createSelector([selectDriverQueue], (stops) => {
