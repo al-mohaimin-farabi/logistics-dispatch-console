@@ -11,7 +11,7 @@ import { Avatar, Box, Button, Card, Collapse, Stack, Typography } from '@mui/mat
 import { useState } from 'react'
 import MoveArrows from '../../components/MoveArrows'
 import TruncatedText from '../../components/TruncatedText'
-import { deliveredColor, failedColor } from '../shipments/colors'
+import { deliveredColor, failedColor, hoverColor } from '../shipments/colors'
 import { formatMoney } from '../shipments/format'
 import ItemsTable from '../shipments/ItemsTable'
 import { PriorityChip, StatusChip } from '../shipments/ShipmentChips'
@@ -70,7 +70,7 @@ function StopCard({
         position: 'relative',
         zIndex: isDragging ? 1 : 0,
         boxShadow: isDragging ? 4 : 0,
-        '&:hover': isWaiting ? { borderColor: 'primary.main' } : undefined,
+        '&:hover': isWaiting ? { borderColor: 'primary.main', bgcolor: hoverColor } : undefined,
       }}
     >
       <Stack
@@ -133,6 +133,20 @@ function StopCard({
             <TruncatedText
               text={`${stop.street}, ${stop.city}, ${stop.state} ${stop.postalCode} | ${stop.phone} | ${stop.company}`}
             />
+            {/* inside the text column, so the result lines up with the lines above */}
+            {stop.status === 'Delivered' && (
+              <Stack direction="row" spacing={0.75} sx={{ mt: 0.5, color: 'success.dark' }}>
+                <CheckCircleIcon fontSize="small" />
+                <Typography variant="body2">
+                  Delivered, COD collected ({formatMoney(stop.codAmount)})
+                </Typography>
+              </Stack>
+            )}
+            {stop.status === 'Failed' && (
+              <Typography variant="body2" sx={{ mt: 0.5, color: 'error.dark' }}>
+                Failed: {stop.driverNote || 'no reason given'}
+              </Typography>
+            )}
           </Box>
         </Stack>
 
@@ -191,20 +205,6 @@ function StopCard({
           )}
         </Stack>
       </Stack>
-
-      {stop.status === 'Delivered' && (
-        <Stack direction="row" spacing={1} sx={{ px: 1.5, pb: 1.5, color: 'success.dark' }}>
-          <CheckCircleIcon fontSize="small" />
-          <Typography variant="body2">
-            Delivered, COD collected ({formatMoney(stop.codAmount)})
-          </Typography>
-        </Stack>
-      )}
-      {stop.status === 'Failed' && (
-        <Typography variant="body2" sx={{ px: 1.5, pb: 1.5, color: 'error.dark' }}>
-          Failed: {stop.driverNote || 'no reason given'}
-        </Typography>
-      )}
 
       <Collapse in={isOpen} unmountOnExit>
         <Box sx={{ px: 1.5, pb: 1.5 }}>

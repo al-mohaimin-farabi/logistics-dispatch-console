@@ -6,6 +6,7 @@ import DragIndicatorIcon from '@mui/icons-material/DragIndicator'
 import { Avatar, Box, IconButton, Paper, Tooltip, Typography } from '@mui/material'
 import type { ReactNode } from 'react'
 import MoveArrows from '../../components/MoveArrows'
+import { hoverColor } from '../shipments/colors'
 import { PriorityChip, StatusChip } from '../shipments/ShipmentChips'
 import type { Shipment } from '../shipments/types'
 
@@ -29,8 +30,8 @@ export function BoardCardContent({ shipment, position, handle, action }: BoardCa
         alignItems: 'center',
         gap: 1,
         p: 1,
-        transition: 'border-color 150ms',
-        '&:hover': { borderColor: 'primary.main' },
+        transition: 'border-color 150ms, background-color 150ms',
+        '&:hover': { borderColor: 'primary.main', bgcolor: hoverColor },
       }}
     >
       {handle ?? <DragIndicatorIcon sx={{ color: 'grey.500' }} />}
